@@ -174,12 +174,7 @@ textarea.input{height:auto;min-height:120px;padding:14px 18px;resize:vertical}
 .globe-wrap:active{cursor:grabbing}
 .globe-wrap canvas{display:block;width:100%;height:100%;opacity:0;transition:opacity 1.6s var(--ease) .3s}
 .globe-wrap.on canvas{opacity:1}
-.globe-tag{position:absolute;left:0;top:0;display:flex;align-items:center;gap:10px;pointer-events:none;opacity:0;transition:opacity .4s;will-change:transform}
-.globe-tag.on{opacity:1}
-.globe-tag i{width:28px;height:1px;background:linear-gradient(90deg,var(--orange),rgba(255,130,52,.2))}
-.globe-tag span{display:grid;padding:8px 12px;border-radius:10px;background:rgba(12,14,13,.78);border:1px solid rgba(255,130,52,.35);font-size:12px;line-height:1.35;color:#BDBAB4;white-space:nowrap;backdrop-filter:blur(6px)}
-.globe-tag b{font:700 14px/1.2 var(--display);letter-spacing:.02em;color:var(--text);text-transform:uppercase}
-@media(max-width:900px){.globe-wrap{width:150vw;right:-72vw;top:12px;opacity:.38}.hero-top{min-height:0}.globe-tag{display:none}}
+@media(max-width:900px){.globe-wrap{width:150vw;right:-72vw;top:12px;opacity:.38}.hero-top{min-height:0}}
 .hero-title{max-width:12ch}
 .hero-row{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap;margin:34px 0 48px}
 .hero-row .lede{margin:0}
@@ -348,7 +343,6 @@ textarea.input{height:auto;min-height:120px;padding:14px 18px;resize:vertical}
 <section class="hero frame">
   <div class="globe-wrap" id="globeWrap" aria-hidden="true">
     <canvas id="globe"></canvas>
-    <div class="globe-tag" id="globeTag"><i></i><span><b>Central Florida</b>Where Saga builds</span></div>
   </div>
   <div class="wrap hero-top">
     <h1 class="display h-xl hero-title" data-split>Find your path at&nbsp;<span class="accent">Saga</span></h1>
@@ -677,9 +671,9 @@ textarea.input{height:auto;min-height:120px;padding:14px 18px;resize:vertical}
   }
 
   /* ---------- magnetic buttons ---------- */
-  function magnetic(){
+  function magnetic(root){
     if (reduce || !matchMedia('(pointer:fine)').matches) return;
-    document.querySelectorAll('[data-magnetic]').forEach(el => {
+    (root || document).querySelectorAll('[data-magnetic]').forEach(el => {
       el.addEventListener('pointermove', e => { const r = el.getBoundingClientRect();
         el.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * .22}px,${(e.clientY - r.top - r.height / 2) * .3}px)`; });
       el.addEventListener('pointerleave', () => { el.style.transform = ''; });
@@ -706,6 +700,7 @@ textarea.input{height:auto;min-height:120px;padding:14px 18px;resize:vertical}
   document.addEventListener("click", e => { const b = e.target.closest("[data-video]"); if (!b) return; const u = S.videoFor(b.dataset.video); if (!u) return;
     e.preventDefault(); S.playVideo(u, b.dataset.vtitle || "Saga Career Pathway", b); });
 
+  S.magnetic = magnetic;
   S.ready = fn => document.readyState !== 'loading' ? fn() : document.addEventListener('DOMContentLoaded', fn);
   S.ready(() => { topo(); wipe(); header(); magnetic(); S.observe(); });
 })();
@@ -786,9 +781,9 @@ window.SAGA_LAND=[-545,-699,-545,-673,-530,-712,-530,-687,-515,-749,-515,-725,-5
 S.ready(() => {
   const field = D.TRACKS.field.ladders[0].roles;
 
-  /* hero globe: dotted Earth turning slowly, Central Florida marked */
+  /* hero globe: plain dotted Earth turning slowly */
   (function globe(){
-    const wrap = document.getElementById('globeWrap'), cv = document.getElementById('globe'), tag = document.getElementById('globeTag');
+    const wrap = document.getElementById('globeWrap'), cv = document.getElementById('globe');
     const LAND = window.SAGA_LAND; if (!cv || !LAND) return;
     const ctx = cv.getContext('2d'), RAD = Math.PI / 180;
     const N = LAND.length / 2, sl = new Float32Array(N), cl = new Float32Array(N), ln = new Float32Array(N);
@@ -797,7 +792,8 @@ S.ready(() => {
     const M = 900, osl = new Float32Array(M), ocl = new Float32Array(M), oln = new Float32Array(M);
     for (let i = 0; i < M; i++){ const y = 1 - (i + .5) * 2 / M, la = Math.asin(y); osl[i] = y; ocl[i] = Math.cos(la); oln[i] = (i * 137.508 % 360) * RAD; }
     // Saga's recent projects: Minneola and Clermont, Lake County, FL
-    const HOME = { la: 28.57 * RAD, lo: -81.75 * RAD };
+    // starting angle: the Americas facing the viewer
+    const HOME = { lo: -81.75 * RAD };
     const phi0 = 22 * RAD, sp0 = Math.sin(phi0), cp0 = Math.cos(phi0);
     let lam0 = HOME.lo + 48 * RAD, vel = 0, W = 0, R = 0, dpr = 1, cx = 0, cy = 0, visible = true, last = 0, born = performance.now();
     const AUTO = -5.2 * RAD; // degrees per second; negative = Earth turning eastward, as seen from space
@@ -844,16 +840,6 @@ S.ready(() => {
         const lit = .5 + .5 * ((p.x - cx) * .55 - (p.y - cy) * .65) / R;
         ctx.fillStyle = 'rgba(237,234,228,' + (Math.min(1, p.z * 1.6) * (.26 + .68 * lit)).toFixed(3) + ')';
         ctx.fillRect(p.x - s / 2, p.y - s / 2, s, s); }
-      // Central Florida
-      proj(Math.sin(HOME.la), Math.cos(HOME.la), HOME.lo, p);
-      const show = p.z > .18;
-      if (p.z > 0){ const k = Math.min(1, p.z * 3), ph = (t % 2400) / 2400;
-        ctx.strokeStyle = 'rgba(255,130,52,' + (.7 * (1 - ph) * k).toFixed(3) + ')'; ctx.lineWidth = 1.5;
-        ctx.beginPath(); ctx.arc(p.x, p.y, 4 + ph * 22, 0, 7); ctx.stroke();
-        const g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, 14); g.addColorStop(0, 'rgba(255,130,52,' + (.8 * k) + ')'); g.addColorStop(1, 'rgba(255,130,52,0)');
-        ctx.fillStyle = g; ctx.beginPath(); ctx.arc(p.x, p.y, 14, 0, 7); ctx.fill();
-        ctx.fillStyle = 'rgba(255,226,204,' + k + ')'; ctx.beginPath(); ctx.arc(p.x, p.y, 3.2, 0, 7); ctx.fill(); }
-      tag.classList.toggle('on', show); tag.style.transform = 'translate(' + (p.x + 8) + 'px,' + (p.y - 18) + 'px)';
       orbit(true, t);
     }
     function frame(now){

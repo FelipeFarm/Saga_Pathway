@@ -435,9 +435,9 @@ textarea.input{height:auto;min-height:120px;padding:14px 18px;resize:vertical}
   }
 
   /* ---------- magnetic buttons ---------- */
-  function magnetic(){
+  function magnetic(root){
     if (reduce || !matchMedia('(pointer:fine)').matches) return;
-    document.querySelectorAll('[data-magnetic]').forEach(el => {
+    (root || document).querySelectorAll('[data-magnetic]').forEach(el => {
       el.addEventListener('pointermove', e => { const r = el.getBoundingClientRect();
         el.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * .22}px,${(e.clientY - r.top - r.height / 2) * .3}px)`; });
       el.addEventListener('pointerleave', () => { el.style.transform = ''; });
@@ -464,6 +464,7 @@ textarea.input{height:auto;min-height:120px;padding:14px 18px;resize:vertical}
   document.addEventListener("click", e => { const b = e.target.closest("[data-video]"); if (!b) return; const u = S.videoFor(b.dataset.video); if (!u) return;
     e.preventDefault(); S.playVideo(u, b.dataset.vtitle || "Saga Career Pathway", b); });
 
+  S.magnetic = magnetic;
   S.ready = fn => document.readyState !== 'loading' ? fn() : document.addEventListener('DOMContentLoaded', fn);
   S.ready(() => { topo(); wipe(); header(); magnetic(); S.observe(); });
 })();
