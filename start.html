@@ -142,6 +142,25 @@ textarea.input{height:auto;min-height:120px;padding:14px 18px;resize:vertical}
   html{scroll-behavior:auto}
 }
 
+/* video: play button + lightbox */
+.play{display:inline-flex;align-items:center;gap:12px;padding:0;border:0;background:none;color:var(--text);font:600 15px/1.2 var(--body);cursor:pointer;text-decoration:none}
+.play .pi{position:relative;display:grid;place-items:center;width:48px;height:48px;flex:none;border-radius:50%;border:1px solid rgba(255,130,52,.55);color:var(--orange);transition:background .3s,color .3s,transform .4s var(--ease)}
+.play .pi svg{width:16px;height:16px;margin-left:2px;fill:currentColor}
+.play:hover .pi,.play:focus-visible .pi{background:var(--orange);color:var(--orange-ink);transform:scale(1.06)}
+.play.sm{font-size:14px;gap:10px}.play.sm .pi{width:40px;height:40px}.play.sm .pi svg{width:13px;height:13px}
+.vmodal{position:fixed;inset:0;z-index:200;display:grid;place-items:center;padding:clamp(12px,4vw,48px);background:rgba(8,10,9,.86);backdrop-filter:blur(6px);opacity:0;transition:opacity .3s}
+.vmodal.on{opacity:1}
+.vm-box{width:min(1100px,100%);transform:translateY(18px) scale(.97);transition:transform .45s var(--ease)}
+.vmodal.on .vm-box{transform:none}
+.vm-bar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:12px}
+.vm-bar b{font-size:clamp(20px,2.4vw,28px)}
+.vm-x{display:grid;place-items:center;width:44px;height:44px;flex:none;border-radius:50%;border:1px solid var(--line-2);background:rgba(237,234,228,.06);color:var(--text);cursor:pointer}
+.vm-x svg{width:18px;height:18px;stroke:currentColor;stroke-width:2;fill:none}
+.vm-x:hover{background:rgba(237,234,228,.14)}
+.vm-frame{position:relative;aspect-ratio:16/9;max-height:calc(100vh - 140px);margin:0 auto;border-radius:var(--r);overflow:hidden;background:#000;box-shadow:0 40px 120px -30px rgba(0,0,0,.9)}
+.vm-frame iframe,.vm-frame video{position:absolute;inset:0;width:100%;height:100%;border:0}
+@media(prefers-reduced-motion:reduce){.vmodal,.vm-box{transition:none}}
+
 /* ---- page ---- */
 
 .start{min-height:100vh;padding:clamp(120px,16vh,170px) 0 90px}
@@ -268,7 +287,7 @@ select.input option,select.input optgroup{background:#151917}
     <span>© 2026 Saga Infrastructure Solutions</span>
   </div>
 </footer>
-<script>window.SAGA={"routes":{"home":"index.html","start":"start.html","survey":"survey.html","result":"result.html","careers":"careers.html","role":"roles/{slug}.html"},"assets":"assets/","base":"","webhookUrl":"","applyUrls":{},"roleVideos":{},"privacyUrl":"https://sagainfrastructure.com/privacy-policy/"};</script>
+<script>window.SAGA={"routes":{"home":"index.html","start":"start.html","survey":"survey.html","result":"result.html","careers":"careers.html","role":"roles/{slug}.html"},"assets":"assets/","base":"","webhookUrl":"","applyUrls":{},"roleVideos":{},"introVideo":"https://drive.google.com/file/d/1w2QGQ2Hlf_Ijt1m2u42amMX-LWcdyC1O/view","trackVideos":{"field":"https://drive.google.com/file/d/1lDrinN_8eX8web6VfL4mTGy0LjrMWxbQ/view","project":"https://drive.google.com/file/d/1XsQmUx-W3vq8Ng9DeiCNKiYuHkd5mD_a/view","corporate":"https://drive.google.com/file/d/11yI3Kd4N70hYkzq805nbUyLu0303TBoh/view","sales":"https://drive.google.com/file/d/1KDnLsIvzXWgLHdkF9y9bF1HGaIvhktTa/view","executive":"https://drive.google.com/file/d/1l-4Yf-XiN43NxnIDCfpmAyYfyz6HA_3K/view"},"privacyUrl":"https://sagainfrastructure.com/privacy-policy/"};</script>
 
 <script>/* ===== Saga Career Pathway: shared runtime ===== */
 (function(){
@@ -428,6 +447,26 @@ select.input option,select.input optgroup{background:#151917}
       el.addEventListener('pointerleave', () => { el.style.transform = ''; });
     });
   }
+
+  /* ---------- video lightbox ---------- */
+  // [data-video="intro"] or [data-video="track:field"] opens the configured video.
+  S.videoFor = key => key === "intro" ? S.introVideo : key && key.indexOf("track:") === 0 ? (S.trackVideos || {})[key.slice(6)] : null;
+  S.embedUrl = u => { const d = String(u).match(/drive\.google\.com\/(?:file\/d\/|open\?id=)([\w-]+)/); return d ? "https://drive.google.com/file/d/" + d[1] + "/preview" : u; };
+  S.playVideo = (url, title, from) => {
+    const m = document.createElement("div"); m.className = "vmodal"; m.setAttribute("role", "dialog"); m.setAttribute("aria-modal", "true"); m.setAttribute("aria-label", title);
+    m.innerHTML = "<div class=\"vm-box\"><div class=\"vm-bar\"><b class=\"display\"></b><button type=\"button\" class=\"vm-x\" aria-label=\"Close video\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M6 6l12 12M18 6L6 18\"/></svg></button></div><div class=\"vm-frame\"></div></div>";
+    m.querySelector("b").textContent = title;
+    const fr = m.querySelector(".vm-frame");
+    if (/\.(mp4|webm|mov)(\?|$)/i.test(url)){ const v = document.createElement("video"); v.src = url; v.controls = true; v.autoplay = true; v.playsInline = true; fr.appendChild(v); }
+    else { const f = document.createElement("iframe"); f.src = S.embedUrl(url); f.allow = "autoplay; fullscreen; picture-in-picture"; f.allowFullscreen = true; f.title = title; fr.appendChild(f); }
+    const close = () => { m.classList.remove("on"); document.removeEventListener("keydown", key); document.documentElement.style.overflow = ""; setTimeout(() => m.remove(), 300); if (from) from.focus(); };
+    const key = e => { if (e.key === "Escape") close(); if (e.key === "Tab"){ e.preventDefault(); m.querySelector(".vm-x").focus(); } };
+    m.addEventListener("click", e => { if (e.target === m || e.target.closest(".vm-x")) close(); });
+    document.addEventListener("keydown", key); document.body.appendChild(m); document.documentElement.style.overflow = "hidden";
+    requestAnimationFrame(() => { m.classList.add("on"); m.querySelector(".vm-x").focus(); });
+  };
+  document.addEventListener("click", e => { const b = e.target.closest("[data-video]"); if (!b) return; const u = S.videoFor(b.dataset.video); if (!u) return;
+    e.preventDefault(); S.playVideo(u, b.dataset.vtitle || "Saga Career Pathway", b); });
 
   S.ready = fn => document.readyState !== 'loading' ? fn() : document.addEventListener('DOMContentLoaded', fn);
   S.ready(() => { topo(); wipe(); header(); magnetic(); S.observe(); });
