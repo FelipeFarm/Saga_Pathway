@@ -70,7 +70,9 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 .top nav{display:flex;gap:4px;margin-left:auto;align-items:center}
 .top nav a.nl{font-size:14px;text-decoration:none;color:#BDBAB4;padding:8px 12px;border-radius:999px;transition:color .2s,background .2s}
 .top nav a.nl:hover,.top nav a.nl[aria-current]{color:var(--text);background:rgba(237,234,228,.06)}
-.top .who{font-size:13px;color:var(--muted);margin-left:8px;white-space:nowrap}
+.top .who{font-size:13px;color:var(--muted);white-space:nowrap;margin:0 8px 0 12px;padding-left:20px;border-left:1px solid var(--line-2);line-height:20px}
+.top .who:empty{display:none}
+.top nav .btn{margin-left:12px}
 @media (max-width:760px){.top nav a.nl{display:none}.top .who{display:none}}
 
 /* buttons */
@@ -193,7 +195,7 @@ textarea.input{height:auto;min-height:120px;padding:14px 18px;resize:vertical}
 .route .node:hover .tip,.route .node.on .tip{opacity:1}
 .route .tip rect{fill:rgba(12,14,13,.92);stroke:rgba(255,255,255,.15)}
 .route .tip text{font:600 15px var(--body);letter-spacing:0}
-.hud{position:absolute;left:20px;bottom:20px;z-index:3;display:grid;gap:4px;padding:14px 18px;border-radius:12px;background:rgba(12,14,13,.78);backdrop-filter:blur(10px);border:1px solid var(--line-2);font-size:14px;min-width:260px}
+.hud{position:absolute;right:20px;bottom:20px;z-index:3;display:grid;gap:4px;padding:14px 18px;border-radius:12px;background:rgba(12,14,13,.78);backdrop-filter:blur(10px);border:1px solid var(--line-2);font-size:14px;min-width:260px}
 .hud strong{font-size:16px}
 .live{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--ok);margin-right:8px}
 .hero-stats{display:grid;grid-template-columns:repeat(4,1fr);margin:0;border-top:1px solid var(--line);margin-top:56px}
