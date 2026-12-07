@@ -561,10 +561,10 @@ S.ready(() => {
   root.innerHTML =
     '<header class="rs-head">' +
     '<h1 class="display h-lg" data-split>' + (name ? E(name) + ', here is your path' : 'Here is your path') + '</h1>' +
-    '<div class="meta" data-reveal style="--d:.3s"><span class="tag"><span class="dot" style="--c:' + t.color + '"></span>' + E(t.name) + '</span><span class="tag">' + E(ev.ladder.name) + '</span>' +
+    '<div class="meta" data-reveal style="--d:.3s"><span class="tag">' + E(t.name) + '</span><span class="tag">' + E(ev.ladder.name) + '</span>' +
     '<span class="tag">' + yrs + '</span><span class="tag">' + E(L[st.lead]) + '</span>' + (emp ? '<span class="tag est">Saga team member</span>' : '') + '</div></header>' +
 
-    '<div class="panel grid-bg map" data-reveal="scale"><div class="panel-bar"><span class="lights"><i></i><i></i><i></i></span><span class="label">' + E(ev.ladder.name) + '</span><span class="muted" style="margin-left:auto;font-size:13px">Click any level</span></div>' +
+    '<div class="panel grid-bg map" data-reveal="scale"><div class="panel-bar"><span class="label">' + E(ev.ladder.name) + '</span><span class="muted" style="margin-left:auto;font-size:13px">Click any level</span></div>' +
     '<div class="map-scroll"><div class="track" id="track" style="--min:' + (ev.roles.length * 160) + 'px"><span class="rail"></span><span class="rail-on" id="railOn"></span>' +
     ev.roles.map((r, i) => {
       const cls = i < ev.fit ? 'done' : i === ev.fit ? 'fit' : (ev.next === r ? 'next' : '');

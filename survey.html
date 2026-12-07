@@ -307,13 +307,13 @@ textarea.input{height:auto;min-height:120px;padding:14px 18px;resize:vertical}
     <div class="sv-grid">
       <div class="stage" id="stage" aria-live="polite"></div>
       <aside class="live panel grid-bg" id="live" aria-label="Your path so far">
-        <div class="panel-bar"><span class="live-dot"></span><span class="label">Your path, live</span><button class="live-x" id="liveX" type="button" aria-label="Close">×</button></div>
+        <div class="panel-bar"><span class="label">Your path, live</span><button class="live-x" id="liveX" type="button" aria-label="Close">×</button></div>
         <div class="live-body" id="liveBody"></div>
         <div class="live-chips" id="liveChips"></div>
       </aside>
     </div>
   </div>
-  <button class="peek" id="peek" type="button" aria-controls="live"><span class="live-dot"></span><span id="peekTxt">Your path, live</span><span class="arr">↑</span></button>
+  <button class="peek" id="peek" type="button" aria-controls="live"><span id="peekTxt">Your path, live</span><span class="arr">↑</span></button>
 </section>
 
 </main>
@@ -600,7 +600,7 @@ S.ready(() => {
     if (key === 'track') body = '<div class="opts">' + Object.values(D.TRACKS).map((t, i) => {
       const n = t.ladders.reduce((a, l) => a + l.roles.length, 0);
       return '<button type="button" class="opt opt-photo" style="--k:' + i + ';--c:' + t.color + '" data-v="' + t.key + '" aria-pressed="' + (st.track === t.key) + '">' +
-        '<img src="' + S.asset(t.photo) + '" alt=""><span class="dot"></span><span class="key">' + (i + 1) + '</span>' +
+        '<img src="' + S.asset(t.photo) + '" alt=""><span class="key">' + (i + 1) + '</span>' +
         '<span class="in"><b>' + S.esc(t.name) + '</b><small>' + S.esc(t.blurb) + ' ' + n + ' roles.</small></span></button>'; }).join('') + '</div>';
     if (key === 'ladder') body = '<div class="opts">' + D.TRACKS[st.track].ladders.map((l, i) =>
       '<button type="button" class="opt" style="--k:' + i + '" data-v="' + i + '" aria-pressed="' + (st.ladderIdx === i) + '"><span class="key">' + (i + 1) + '</span><b>' + S.esc(l.name) + '</b>' +
@@ -691,7 +691,7 @@ S.ready(() => {
     let html = '';
     if (!st.track){
       html = '<div class="live-empty"><p>' + (hoverTrack ? 'Preview of this track' : 'Pick an area to see its ladder.') + '</p>' + Object.values(D.TRACKS).map(t =>
-        '<div class="lt ' + (hoverTrack === t.key ? 'hl' : hoverTrack ? 'dim' : '') + '" style="--c:' + t.color + '"><span class="dot" style="--c:' + t.color + '"></span>' + S.esc(t.name) +
+        '<div class="lt ' + (hoverTrack === t.key ? 'hl' : hoverTrack ? 'dim' : '') + '" style="--c:' + t.color + '">' + S.esc(t.name) +
         '<span class="n">' + t.ladders.reduce((a, l) => a + l.roles.length, 0) + ' roles</span></div>').join('') + '</div>';
     } else {
       const t = D.TRACKS[st.track], ladder = st.ladderIdx != null ? t.ladders[st.ladderIdx] : t.ladders[0];

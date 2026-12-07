@@ -370,7 +370,7 @@ textarea.input{height:auto;min-height:120px;padding:14px 18px;resize:vertical}
         <circle id="routeRunner" r="7" fill="#fff"/>
       </svg>
       <figcaption class="hud">
-        <span class="label"><span class="live"></span>Field / Operations</span>
+        <span class="label">Field / Operations</span>
         <strong>Craft Workforce → Field Leadership</strong>
         <span class="muted" id="hudRole">Hover a stop on the route</span>
       </figcaption>
@@ -456,7 +456,7 @@ textarea.input{height:auto;min-height:120px;padding:14px 18px;resize:vertical}
       <p class="muted try-note" data-reveal>A quick preview on the field crew ladder. It assumes you hold the required certifications; the real questions ask about those.</p>
     </div>
     <div class="panel grid-bg demo" data-reveal="scale">
-      <div class="panel-bar"><span class="lights"><i></i><i></i><i></i></span><span class="label">Craft Workforce → Field Leadership</span></div>
+      <div class="panel-bar"><span class="label">Craft Workforce → Field Leadership</span></div>
       <div class="demo-controls">
         <div class="ctl">
           <label class="label" for="demoYears">Years of experience</label>
@@ -803,7 +803,7 @@ S.ready(() => {
     function proj(s, c, l, out){ const d = l - lam0, cd = Math.cos(d); out.z = sp0 * s + cp0 * c * cd; out.x = cx + R * c * Math.sin(d); out.y = cy - R * (cp0 * s - sp0 * c * cd); return out; }
     const p = { x: 0, y: 0, z: 0 };
     function orbit(front, t){
-      // a tilted ring around the globe with a light travelling along it: the path
+      // a tilted dotted ring around the globe
       const rr = R * 1.2, tilt = -18 * RAD, inc = 68 * RAD;
       ctx.beginPath(); let started = false;
       for (let k = 0; k <= 160; k++){ const a = k / 160 * Math.PI * 2, x = Math.cos(a), z = Math.sin(a);
@@ -811,10 +811,6 @@ S.ready(() => {
         const X = x * Math.cos(tilt) - y1 * Math.sin(tilt), Y = x * Math.sin(tilt) + y1 * Math.cos(tilt);
         if ((z1 >= 0) === front){ if (!started){ ctx.moveTo(cx + X * rr, cy + Y * rr); started = true; } else ctx.lineTo(cx + X * rr, cy + Y * rr); } else started = false; }
       ctx.strokeStyle = front ? 'rgba(255,130,52,.38)' : 'rgba(255,130,52,.12)'; ctx.lineWidth = 1.2; ctx.setLineDash([2, 6]); ctx.stroke(); ctx.setLineDash([]);
-      const a = t * .00018 % (Math.PI * 2), x = Math.cos(a), z = Math.sin(a), y1 = -z * Math.cos(inc), z1 = z * Math.sin(inc);
-      if ((z1 >= 0) === front){ const X = cx + (x * Math.cos(tilt) - y1 * Math.sin(tilt)) * rr, Y = cy + (x * Math.sin(tilt) + y1 * Math.cos(tilt)) * rr;
-        const g = ctx.createRadialGradient(X, Y, 0, X, Y, 16); g.addColorStop(0, 'rgba(255,170,110,.9)'); g.addColorStop(1, 'rgba(255,130,52,0)');
-        ctx.fillStyle = g; ctx.beginPath(); ctx.arc(X, Y, 16, 0, 7); ctx.fill(); ctx.fillStyle = '#FFE2CC'; ctx.beginPath(); ctx.arc(X, Y, 2.6, 0, 7); ctx.fill(); }
     }
     function draw(t){
       t = t || 0; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, W);

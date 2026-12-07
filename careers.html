@@ -270,7 +270,7 @@ textarea.input{height:auto;min-height:120px;padding:14px 18px;resize:vertical}
     </header>
     <div class="cm-bar" data-reveal style="--d:.4s">
       <div class="tabs" role="tablist" id="tabs">
-        <button role="tab" type="button" id="tab-field" data-t="field" style="--c:#FF8234" aria-selected="false"><span class="dot"></span>Field / Operations</button><button role="tab" type="button" id="tab-project" data-t="project" style="--c:#FFB878" aria-selected="false"><span class="dot"></span>Project / Delivery</button><button role="tab" type="button" id="tab-corporate" data-t="corporate" style="--c:#A9BCC6" aria-selected="false"><span class="dot"></span>Corporate / Admin</button><button role="tab" type="button" id="tab-sales" data-t="sales" style="--c:#E8613A" aria-selected="false"><span class="dot"></span>Sales / Marketing</button><button role="tab" type="button" id="tab-executive" data-t="executive" style="--c:#F4EFE6" aria-selected="false"><span class="dot"></span>Executive / Enterprise</button>
+        <button role="tab" type="button" id="tab-field" data-t="field" style="--c:#FF8234" aria-selected="false">Field / Operations</button><button role="tab" type="button" id="tab-project" data-t="project" style="--c:#FFB878" aria-selected="false">Project / Delivery</button><button role="tab" type="button" id="tab-corporate" data-t="corporate" style="--c:#A9BCC6" aria-selected="false">Corporate / Admin</button><button role="tab" type="button" id="tab-sales" data-t="sales" style="--c:#E8613A" aria-selected="false">Sales / Marketing</button><button role="tab" type="button" id="tab-executive" data-t="executive" style="--c:#F4EFE6" aria-selected="false">Executive / Enterprise</button>
         <span class="tab-ink" id="tabInk"></span>
       </div>
       <div class="tools">
@@ -555,12 +555,12 @@ S.ready(() => {
     let html = '<div class="intro"><div><h2 class="display" style="color:' + t.color + '">' + E(t.name) + '</h2><p>' + E(t.intro) + '</p></div>' + ((S.trackVideos || {})[t.key] ? '<button type="button" class="play" style="--c:' + t.color + '" data-video="track:' + t.key + '" data-vtitle="' + E(t.name) + '"><span class="pi" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 1.5v13l11-6.5z"/></svg></span>Watch the ' + E(t.name) + ' video</button>' : '') + '</div>';
     if (view === 'map'){
       let k = 0;
-      html += t.ladders.map(l => '<div class="lane" style="--c:' + t.color + '"><h3><span>●</span>' + E(l.name) + ' · ' + l.roles.length + ' levels</h3><div class="chain">' +
+      html += t.ladders.map(l => '<div class="lane" style="--c:' + t.color + '"><h3>' + E(l.name) + ' · ' + l.roles.length + ' levels</h3><div class="chain">' +
         l.roles.map(r => '<button type="button" class="rn" style="--k:' + (k++) + '" data-s="' + r.slug + '"><span class="c">' + r.lvl + '</span><b>' + E(r.role) + '</b><span class="p">' + E(r.pay) + '</span></button>').join('') + '</div></div>').join('');
     } else {
       const all = t.ladders.flatMap(l => l.roles), pays = all.map(r => S.parsePay(r.pay)).filter(Boolean), max = Math.ceil(Math.max(...pays.map(p => p[1])) / 50) * 50;
       let k = 0;
-      html += t.ladders.map(l => '<div class="lane" style="--c:' + t.color + '"><h3><span>●</span>' + E(l.name) + '</h3><div class="bars">' + l.roles.map(r => { const p = S.parsePay(r.pay);
+      html += t.ladders.map(l => '<div class="lane" style="--c:' + t.color + '"><h3>' + E(l.name) + '</h3><div class="bars">' + l.roles.map(r => { const p = S.parsePay(r.pay);
         return '<button type="button" class="bar" data-s="' + r.slug + '"><b>' + r.lvl + '. ' + E(r.role) + '</b><span class="tr">' + (p ? '<span class="rg' + (p[1] / max > .72 ? ' lft' : '') + '" style="--k:' + (k++) + ';left:' + (p[0] / max * 100) + '%;width:' + ((p[1] - p[0]) / max * 100) + '%"><i>' + E(r.pay) + '</i></span>' : '<span class="na">' + E(r.pay) + '</span>') + '</span></button>'; }).join('') + '</div></div>').join('') +
         '<div class="axis"><span>$0</span><span>$' + (max / 2) + 'k</span><span>$' + max + 'k</span></div>';
     }
