@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Event Manager | Saga Career Pathway</title>
+<meta name="description" content="Event Manager at Saga Infrastructure Solutions: Plan and execute trade shows, client events and sponsorships — logistics, timelines, vendor coordination, and post-event reporting.">
+<meta property="og:title" content="Event Manager | Saga Career Pathway">
+<meta property="og:description" content="Event Manager at Saga Infrastructure Solutions: Plan and execute trade shows, client events and sponsorships — logistics, timelines, vendor coordination, and post-event reporting.">
+<meta name="theme-color" content="#0C0E0D">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap">
+<script>document.documentElement.className='js'</script>
+<style>
+/* ===== Saga Career Pathway: shared styles ===== */
+:root{
+  --ink:#0C0E0D; --ink-2:#111412; --panel:#151917; --panel-2:#1B201D;
+  --line:rgba(237,234,228,.09); --line-2:rgba(237,234,228,.17);
+  --text:#EDEAE4; --muted:#8E938F; --dim:#5D635F;
+  --orange:#FF8234; --orange-2:#FF9A55; --orange-ink:#2A1405;
+  --ok:#7BD389;
+  --wrap:1280px; --pad:clamp(20px,4vw,40px);
+  --display:"Archivo","Helvetica Neue",Arial,sans-serif;
+  --body:"Helvetica Neue",Helvetica,Arial,sans-serif;
+  --ease:cubic-bezier(.22,1,.36,1); --ease-in:cubic-bezier(.7,0,.84,0);
+  --r:14px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--ink);color:var(--text);font:16px/1.55 var(--body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+::selection{background:var(--orange);color:var(--orange-ink)}
+:focus-visible{outline:2px solid var(--orange);outline-offset:3px;border-radius:6px}
+[tabindex="-1"]:focus{outline:none}
+[hidden]{display:none!important}
+
+/* type */
+.display{font-family:var(--display);font-stretch:68%;font-weight:800;text-transform:uppercase;line-height:.88;letter-spacing:-.005em;margin:0}
+.h-xl{font-size:clamp(56px,11vw,176px)}
+.h-lg{font-size:clamp(44px,7.2vw,112px)}
+.h-md{font-size:clamp(34px,4.6vw,68px)}
+.h-sm{font-size:clamp(26px,2.6vw,38px)}
+.label{font-family:var(--display);font-stretch:100%;font-size:11.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.label b{color:var(--orange);font-weight:600}
+.lede{font-size:clamp(17px,1.45vw,20px);line-height:1.5;color:#C9C6C0;max-width:56ch}
+.muted{color:var(--muted)}
+.accent{color:var(--orange)}
+
+/* layout */
+.wrap{width:100%;max-width:var(--wrap);margin:0 auto;padding:0 var(--pad);position:relative}
+.frame{position:relative}
+.section{position:relative;padding:clamp(80px,11vw,150px) 0;border-top:1px solid var(--line)}
+.section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-bottom:clamp(36px,5vw,64px)}
+.cross{position:absolute;width:9px;height:9px;pointer-events:none}
+.cross::before,.cross::after{content:"";position:absolute;background:var(--line-2)}
+.cross::before{left:4px;top:0;width:1px;height:9px}.cross::after{top:4px;left:0;height:1px;width:9px}
+
+/* background contour canvas */
+#topo{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(120% 80% at 50% 0%,transparent 40%,rgba(12,14,13,.75) 100%)}
+
+/* header */
+.top{position:fixed;inset:0 0 auto 0;z-index:50;height:68px;display:flex;align-items:center;border-bottom:1px solid var(--line);background:rgba(12,14,13,.72);backdrop-filter:blur(14px) saturate(140%);-webkit-backdrop-filter:blur(14px) saturate(140%);transition:transform .5s var(--ease)}
+.top.hide{transform:translateY(-100%)}
+.top .wrap{display:flex;align-items:center;gap:28px}
+.logo{display:flex;align-items:center;text-decoration:none}
+.logo img{height:30px;width:auto}
+.top nav{display:flex;gap:4px;margin-left:auto;align-items:center}
+.top nav a.nl{font-size:14px;text-decoration:none;color:#BDBAB4;padding:8px 12px;border-radius:999px;transition:color .2s,background .2s}
+.top nav a.nl:hover,.top nav a.nl[aria-current]{color:var(--text);background:rgba(237,234,228,.06)}
+.top .who{font-size:13px;color:var(--muted);margin-left:8px;white-space:nowrap}
+@media (max-width:760px){.top nav a.nl{display:none}.top .who{display:none}}
+
+/* buttons */
+.btn{--bg:var(--orange);--fg:var(--orange-ink);position:relative;display:inline-flex;align-items:center;gap:10px;height:52px;padding:0 24px;border-radius:999px;border:0;background:var(--bg);color:var(--fg);font-family:var(--display);font-stretch:100%;font-weight:700;font-size:15px;letter-spacing:.01em;text-decoration:none;white-space:nowrap;overflow:hidden;isolation:isolate;transition:transform .35s var(--ease),box-shadow .35s var(--ease)}
+.btn::before{content:"";position:absolute;inset:0;background:var(--btn-fill,var(--orange-2));transform:translateY(101%);transition:transform .45s var(--ease);z-index:-1;border-radius:inherit}
+.btn:hover::before{transform:none}
+.btn:hover{box-shadow:0 10px 30px -12px rgba(0,0,0,.6)}
+.btn .arr{display:inline-block;transition:transform .35s var(--ease)}
+.btn:hover .arr{transform:translateX(4px)}
+.btn.ghost{--bg:transparent;--fg:var(--text);border:1px solid var(--line-2)}
+.btn.ghost{--btn-fill:rgba(237,234,228,.07)}
+.btn.ghost:hover{box-shadow:none}
+.btn.sm{height:40px;padding:0 16px;font-size:13.5px}
+.btn[disabled]{opacity:.35;pointer-events:none}
+.btn-row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+
+/* chips / tags */
+.tag{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 9px;border-radius:999px;font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;font-family:var(--display);font-stretch:100%;border:1px solid var(--line-2);color:#C9C6C0}
+.tag.est{border-color:rgba(255,130,52,.4);color:var(--orange)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--c,var(--orange));flex:none}
+
+/* panels */
+.panel{position:relative;background:linear-gradient(180deg,rgba(27,32,29,.92),rgba(21,25,23,.92));border:1px solid var(--line);border-radius:var(--r);box-shadow:0 1px 0 rgba(255,255,255,.04) inset,0 30px 80px -40px rgba(0,0,0,.8)}
+.panel.grid-bg{background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px),linear-gradient(180deg,#171B19,#131614);background-size:32px 32px,32px 32px,auto}
+.panel-bar{display:flex;align-items:center;gap:10px;height:42px;padding:0 16px;border-bottom:1px solid var(--line)}
+.panel-bar .lights{display:flex;gap:6px}.panel-bar .lights i{width:9px;height:9px;border-radius:50%;background:#2B312D}
+
+/* reveal motion */
+.js [data-reveal]{opacity:0;transform:translateY(28px);transition:opacity .9s var(--ease),transform .9s var(--ease);transition-delay:var(--d,0s)}
+.js [data-reveal].in{opacity:1;transform:none}
+.js [data-reveal="fade"]{transform:none}
+.js [data-reveal="scale"]{transform:scale(.96)}
+.split .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em;margin-bottom:-.08em}
+.split .w>span{display:inline-block;transform:translateY(108%);transition:transform 1s var(--ease);transition-delay:calc(var(--i)*55ms + var(--d,0s))}
+.split.in .w>span{transform:none}
+.js .draw path{stroke-dasharray:var(--len);stroke-dashoffset:var(--len);transition:stroke-dashoffset 1.8s var(--ease);transition-delay:var(--d,0s)}
+.js .draw.in path{stroke-dashoffset:0}
+html:not(.js) .wipe{display:none}
+
+/* page wipe transition */
+.wipe{position:fixed;inset:0;z-index:200;pointer-events:none;display:grid;place-items:center;background:var(--orange);transform:translateY(0);transition:transform .75s var(--ease)}
+.wipe svg{width:64px;height:64px;transition:opacity .3s,transform .6s var(--ease)}
+.wipe.out{transform:translateY(-101%)}
+.wipe.out svg{opacity:0;transform:translateY(-30px)}
+.wipe.pre{transform:translateY(101%);transition:none}
+.wipe.go{transform:translateY(0);transition:transform .6s var(--ease-in)}
+
+/* footer */
+.foot{border-top:1px solid var(--line);padding:48px 0 40px;color:var(--muted);font-size:14px}
+.foot .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:center}
+.foot a{color:#BDBAB4;text-decoration:none}.foot a:hover{color:var(--text)}
+.foot nav{display:flex;gap:20px;flex-wrap:wrap}
+
+/* form fields */
+.field{display:grid;gap:8px}
+.field label{font-size:13px;color:#BDBAB4}
+.input{height:54px;padding:0 18px;border-radius:12px;border:1px solid var(--line-2);background:rgba(12,14,13,.6);color:var(--text);font:16px var(--body);transition:border-color .2s,box-shadow .2s,background .2s;width:100%}
+textarea.input{height:auto;min-height:120px;padding:14px 18px;resize:vertical}
+.input::placeholder{color:#8B918C}
+.input:focus{outline:none;border-color:var(--orange);box-shadow:0 0 0 4px rgba(255,130,52,.15);background:rgba(12,14,13,.9)}
+.field.err .input{border-color:#FF5A4E;animation:shake .4s}
+.field .msg{font-size:13px;color:#FF7A70;min-height:0}
+@keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;transition-delay:0s!important}
+  html{scroll-behavior:auto}
+}
+
+/* ---- page ---- */
+
+.r-hero{padding:clamp(110px,14vh,150px) 0 60px}
+.r-hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(32px,5vw,80px);align-items:end}
+.crumbs{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 26px}
+.crumbs a{text-decoration:none;transition:color .2s}.crumbs a:hover{color:var(--text)}
+.crumbs span{color:var(--dim)}
+.lvl-in{color:var(--c);font-weight:600}
+.r-title{font-size:clamp(52px,8.4vw,138px);margin:14px 0 18px;max-width:11ch}
+.r-copy .lede{margin:0 0 22px}
+.r-pay{display:flex;align-items:center;gap:12px;margin-bottom:30px}
+.r-pay .display{font-size:clamp(38px,4.4vw,64px);color:var(--c);font-stretch:75%}
+.mine{margin:22px 0 0;padding:14px 16px;border-radius:12px;border:1px solid var(--line-2);background:rgba(12,14,13,.6);font-size:15px;color:#C9C6C0;animation:qIn .7s var(--ease)}
+.mine b{color:var(--orange)}
+@keyframes qIn{from{opacity:0;transform:translateY(12px)}}
+.r-media{margin:0;overflow:hidden;border-radius:20px;aspect-ratio:4/5;max-height:640px}
+.r-media img,.r-media video,.r-media iframe{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0}
+.r-media img{filter:saturate(.8) brightness(.9);transform:scale(1.05);transition:transform 1.2s var(--ease)}
+.r-media.in img{transform:none}
+.r-media figcaption{position:absolute;left:16px;bottom:16px;display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:999px;background:rgba(12,14,13,.75);backdrop-filter:blur(8px);font-size:13px;border:1px solid var(--line-2)}
+.r-media .dot{background:var(--c)}
+.r-ladder{padding:0 0 40px}
+.strip-scroll{overflow-x:auto;padding:30px 24px 24px;scrollbar-width:thin}
+.steps2{position:relative;display:grid;grid-template-columns:repeat(var(--n),minmax(140px,1fr));list-style:none;margin:0;padding:0;min-width:calc(var(--n)*140px)}
+.s-rail,.s-on{position:absolute;left:24px;top:23px;height:2px;background:var(--line-2);right:calc(100%/var(--n) - 24px)}
+.s-on{right:auto;width:calc((100% - 100%/var(--n)) * var(--w));background:var(--c);transform-origin:left;transform:scaleX(0);transition:transform 1.4s var(--ease) .3s}
+.in .s-on,.strip.in .s-on{transform:none}
+.steps2 a{position:relative;display:grid;gap:4px;justify-items:start;text-decoration:none;padding-right:12px}
+.steps2 .c{position:relative;z-index:1;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:var(--ink);border:2px solid var(--line-2);font:800 16px var(--display);transition:all .4s var(--ease)}
+.steps2 b{margin-top:10px;font-size:14px;line-height:1.25}
+.steps2 .p{font-size:12px;color:var(--muted)}
+.steps2 li.done .c{border-color:var(--c);color:var(--c)}
+.steps2 li.here .c{background:var(--c);border-color:var(--c);color:var(--ink);transform:scale(1.15);box-shadow:0 0 0 8px color-mix(in srgb,var(--c) 22%,transparent)}
+.steps2 li.here b{color:var(--c)}
+.steps2 a:hover .c{border-color:var(--c);transform:translateY(-3px)}
+.r-body{padding:40px 0 clamp(80px,10vw,130px)}
+.r-grid{display:grid;grid-template-columns:1fr 1fr;gap:0;border-top:1px solid var(--line)}
+.blk{padding:34px 34px 38px 0;border-bottom:1px solid var(--line)}
+.blk:nth-child(even){padding:34px 0 38px 34px;border-left:1px solid var(--line)}
+.blk p{margin:12px 0 0;color:#C9C6C0;font-size:17px}
+.blk p.big{font-size:clamp(19px,1.7vw,24px);color:var(--text);line-height:1.4}
+.blk .small{font-size:13px}
+.checklist ul{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:8px}
+.ck{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:rgba(21,25,23,.7);font-size:16px;transition:all .3s var(--ease)}
+.ck:hover{border-color:color-mix(in srgb,var(--c) 60%,transparent)}
+.ck .bx{width:24px;height:24px;border-radius:7px;border:1px solid var(--line-2);display:grid;place-items:center;flex:none;transition:all .3s var(--ease)}
+.ck .bx::after{content:"";width:10px;height:5px;border:2px solid var(--ink);border-top:0;border-right:0;transform:rotate(-45deg) scale(0);margin-top:-2px;transition:transform .3s var(--ease)}
+.ck[aria-pressed="true"]{border-color:var(--c);background:color-mix(in srgb,var(--c) 10%,transparent)}
+.ck[aria-pressed="true"] .bx{background:var(--c);border-color:var(--c)}
+.ck[aria-pressed="true"] .bx::after{transform:rotate(-45deg) scale(1)}
+.meter{height:4px;border-radius:4px;background:var(--line-2);margin-top:16px;overflow:hidden}
+.meter-f{display:block;height:100%;width:0;background:var(--c);transition:width .6s var(--ease)}
+.meter-t{font-size:13px;margin-top:8px!important}
+.nextcard{position:relative;display:grid;gap:4px;margin-top:22px;padding:20px 22px;border-radius:14px;border:1px solid var(--line-2);text-decoration:none;background:rgba(21,25,23,.7);transition:border-color .3s,transform .4s var(--ease)}
+.nextcard b{font-size:34px}
+.nextcard .arr{position:absolute;right:22px;top:50%;transform:translateY(-50%);font-size:26px;color:var(--c);transition:transform .4s var(--ease)}
+.nextcard:hover{border-color:var(--c);transform:translateY(-3px)}
+.nextcard:hover .arr{transform:translate(6px,-50%)}
+.pays{display:grid;gap:6px;margin-top:16px}
+.pr{display:grid;grid-template-columns:minmax(110px,170px) 1fr auto;gap:12px;align-items:center;font-size:13px;text-decoration:none;color:#BDBAB4;padding:4px 0}
+.pr .tr{position:relative;height:12px;border-radius:6px;background:rgba(237,234,228,.06)}
+.pr .rg{position:absolute;top:0;bottom:0;border-radius:6px;background:color-mix(in srgb,var(--c) 45%,transparent);transform:scaleX(0);transform-origin:left;transition:transform .9s var(--ease);transition-delay:calc(var(--k)*70ms + .2s)}
+.payblk.in .rg{transform:none}
+.pr .v{font-size:12px;color:var(--muted);white-space:nowrap}
+.pr.here{color:var(--text);font-weight:600}
+.pr.here .rg{background:var(--c)}
+.pr:hover{color:var(--text)}
+.r-apply{padding:clamp(80px,10vw,130px) 0;border-top:1px solid var(--line)}
+.ap-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(32px,5vw,80px);align-items:start}
+.ap-grid h2{margin:14px 0 20px}
+.ap-card{padding:clamp(22px,3.4vw,40px)}
+#apForm{display:grid;gap:18px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+select.input{appearance:none}
+select.input option{background:#151917}
+.ap-note{font-size:14px;margin:0}
+.ap-done{display:grid;gap:10px;justify-items:start;animation:qIn .6s var(--ease)}
+.ap-done svg{width:64px;height:64px}
+.ap-done circle{fill:none;stroke:var(--ok);stroke-width:2.5;stroke-dasharray:151;stroke-dashoffset:151;animation:dr .8s var(--ease) forwards}
+.ap-done path{fill:none;stroke:var(--ok);stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:40;stroke-dashoffset:40;animation:dr .5s var(--ease) .6s forwards}
+@keyframes dr{to{stroke-dashoffset:0}}
+.r-next{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line)}
+.pn{display:grid;gap:10px;padding:clamp(34px,5vw,64px) var(--pad);text-decoration:none;transition:background .4s}
+.pn.nx{text-align:right;border-left:1px solid var(--line);justify-items:end}
+.pn b{font-size:clamp(34px,5vw,76px);transition:color .3s,transform .5s var(--ease)}
+.pn:hover{background:rgba(237,234,228,.03)}
+.pn:hover b{color:var(--c)}
+.pn:not(.nx):hover b{transform:translateX(-10px)}.pn.nx:hover b{transform:translateX(10px)}
+@media(max-width:900px){.r-hero-grid,.ap-grid{grid-template-columns:1fr}.r-media{aspect-ratio:16/10}.r-grid{grid-template-columns:1fr}.blk,.blk:nth-child(even){padding:28px 0;border-left:0}}
+@media(max-width:560px){.row2{grid-template-columns:1fr}.r-next{grid-template-columns:1fr}.pn.nx{border-left:0;border-top:1px solid var(--line)}}
+
+</style>
+</head>
+<body data-page="role">
+<canvas id="topo" aria-hidden="true"></canvas>
+<div class="wipe" aria-hidden="true"><img src="../assets/saga-logo.png" alt="" style="width:180px;filter:brightness(0)"></div>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="../index.html" aria-label="Saga Career Pathway home"><img src="../assets/saga-logo.png" alt="Saga Infrastructure Solutions" width="131" height="30"></a>
+    <nav aria-label="Main">
+      <a class="nl" href="../index.html#how">How it works</a>
+      <a class="nl" href="../careers.html">Career map</a>
+      <span class="who" aria-live="polite"></span>
+      <a class="btn sm" href="../start.html">Find my path <span class="arr">→</span></a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+
+<article class="role frame" style="--c:#E8613A" data-slug="event-manager">
+  <section class="r-hero">
+    <div class="wrap r-hero-grid">
+      <div class="r-copy">
+        <nav class="crumbs label" aria-label="Breadcrumb" data-reveal><a href="../careers.html">Career map</a><span>/</span><a href="../careers.html#sales">Sales / Marketing</a><span>/</span><span>Brand &amp; Events Ladder</span></nav>
+        <h1 class="display r-title" data-split>Event Manager</h1>
+        <p class="lede" data-reveal style="--d:.35s"><b class="lvl-in">Level 1 of 2</b> · Executes events &amp; sponsorships.</p>
+        <div class="r-pay" data-reveal style="--d:.45s"><span class="display">$75k – $100k</span></div>
+        <div class="btn-row" data-reveal style="--d:.55s">
+          <a class="btn" data-magnetic id="applyTop" href="#apply">Submit your interest in the role <span class="arr">→</span></a>
+          <a class="btn ghost" id="pathBtn" href="../start.html">Find my path</a>
+        </div>
+        <p class="mine" id="mine" hidden></p>
+      </div>
+      <figure class="r-media panel" data-reveal="scale" style="--d:.2s" id="media">
+        <img src="../assets/site-aerial-2.jpg" alt="" loading="eager">
+        <figcaption><span class="dot"></span>Sales / Marketing</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="r-ladder">
+    <div class="wrap">
+      <div class="panel grid-bg strip" data-reveal>
+        <div class="panel-bar"><span class="lights"><i></i><i></i><i></i></span><span class="label">Brand &amp; Events Ladder</span></div>
+        <div class="strip-scroll"><ol class="steps2" style="--n:2">
+          <span class="s-rail"></span><span class="s-on" style="--w:0"></span>
+          <li class="here"><a href="../roles/event-manager.html" aria-current="page"><span class="c">1</span><b>Event Manager</b><span class="p">$75k – $100k</span></a></li><li class=""><a href="../roles/brand-manager.html"><span class="c">2</span><b>Brand Manager</b><span class="p">$100k – $140k</span></a></li>
+        </ol></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="r-body">
+    <div class="wrap r-grid">
+      <div class="blk" data-reveal><p class="label">What you do</p><p class="big">Plan and execute trade shows, client events and sponsorships — logistics, timelines, vendor coordination, and post-event reporting.</p></div>
+      <div class="blk" data-reveal style="--d:.08s"><p class="label">Experience &amp; time</p><p>4+ years in event coordination or event management.</p></div>
+      <div class="blk checklist" data-reveal data-kind="certs"><p class="label">Certifications &amp; licenses</p>
+        <ul><li><button type="button" class="ck" data-k="c0" aria-pressed="false"><span class="bx"></span>Event management coursework (helpful)</button></li></ul>
+        <div class="meter"><span class="meter-f"></span></div><p class="meter-t muted">Tick what you already have</p></div>
+      <div class="blk checklist" data-reveal style="--d:.08s" data-kind="courses"><p class="label">Recommended courses</p>
+        <ul><li><button type="button" class="ck" data-k="k0" aria-pressed="false"><span class="bx"></span>Event Planning &amp; Logistics</button></li><li><button type="button" class="ck" data-k="k1" aria-pressed="false"><span class="bx"></span>Experiential Marketing</button></li><li><button type="button" class="ck" data-k="k2" aria-pressed="false"><span class="bx"></span>Budget Management</button></li></ul>
+        <div class="meter"><span class="meter-f"></span></div><p class="meter-t muted">Tick what you have completed</p></div>
+      <div class="blk adv" data-reveal><p class="label">How to advance</p><p class="big">Improve event impact and engagement, then lead larger multi-market or flagship events.</p>
+        <a class="nextcard" href="../roles/brand-manager.html"><span class="label">Next level</span><b class="display">Brand Manager</b><span class="muted">$100k – $140k</span><span class="arr">→</span></a>
+      </div>
+      <div class="blk payblk" data-reveal style="--d:.08s"><p class="label">Pay across this ladder</p>
+        <div class="pays"><a class="pr here" href="../roles/event-manager.html"><span>Event Manager</span><span class="tr"><span class="rg" style="left:50%;width:16.666666666666664%;--k:0"></span></span><span class="v">$75k – $100k</span></a><a class="pr " href="../roles/brand-manager.html"><span>Brand Manager</span><span class="tr"><span class="rg" style="left:66.66666666666666%;width:26.666666666666668%;--k:1"></span></span><span class="v">$100k – $140k</span></a></div>
+        <p class="muted small">Ranges marked Est. are estimates and may vary by region and operating company.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="r-apply" id="apply">
+    <div class="wrap ap-grid">
+      <div>
+        <h2 class="display h-lg" data-split id="apH">Submit your interest in Event Manager</h2>
+        <p class="lede" data-reveal id="apP">Send us your details and the Saga hiring team will follow up with you about this role.</p>
+      </div>
+      <div class="panel ap-card" data-reveal="scale">
+        <div id="apExternal" hidden><p>Applications for this role go through our hiring portal.</p><a class="btn" id="apLink" target="_blank" rel="noopener">Continue to the application <span class="arr">↗</span></a></div>
+        <form id="apForm" novalidate>
+          <div class="row2">
+            <div class="field"><label for="apName">Full name</label><input class="input" id="apName" name="fullName" autocomplete="name" required><span class="msg"></span></div>
+            <div class="field"><label for="apEmail">Email</label><input class="input" id="apEmail" name="email" type="email" autocomplete="email" required><span class="msg"></span></div>
+          </div>
+          <div class="row2">
+            <div class="field"><label for="apPhone">Phone</label><input class="input" id="apPhone" name="phone" type="tel" autocomplete="tel" required><span class="msg"></span></div>
+            <div class="field"><label for="apEmp">Do you work at Saga today?</label><select class="input" id="apEmp" name="employee"><option value="no">No</option><option value="yes">Yes</option></select></div>
+          </div>
+          <div class="field"><label for="apMsg">Anything we should know? <span class="muted">(optional)</span></label><textarea class="input" id="apMsg" name="message" rows="4" placeholder="Experience, certifications, when you could start"></textarea></div>
+          <button class="btn" type="submit">Submit your interest <span class="arr">→</span></button>
+          <p class="ap-note muted" id="apNote" role="status"></p>
+        </form>
+        <div class="ap-done" id="apDone" hidden><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="24"/><path d="M15 27l7 7 15-16"/></svg><h3 class="display h-sm">Interest received</h3><p class="muted">Thanks. The Saga hiring team will be in touch about Event Manager.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <nav class="r-next" aria-label="More roles">
+    <span></span>
+    <a class="pn nx" href="../roles/brand-manager.html"><span class="label">Next level →</span><b class="display">Brand Manager</b></a>
+  </nav>
+</article>
+
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <a class="logo" href="../index.html"><img src="../assets/saga-logo.png" alt="Saga Infrastructure Solutions" width="131" height="30"></a>
+    <nav aria-label="Footer">
+      <a href="../careers.html">Career map</a>
+      <a href="../start.html">Find my path</a>
+      <a href="https://sagainfrastructure.com" target="_blank" rel="noopener">sagainfrastructure.com</a>
+      <a href="https://sagainfrastructure.com/privacy-policy/" target="_blank" rel="noopener">Privacy policy</a>
+    </nav>
+    <span>© 2026 Saga Infrastructure Solutions</span>
+  </div>
+</footer>
+<script>window.SAGA={"routes":{"home":"index.html","start":"start.html","survey":"survey.html","result":"result.html","careers":"careers.html","role":"roles/{slug}.html"},"assets":"assets/","base":"../","webhookUrl":"","applyUrls":{},"roleVideos":{},"privacyUrl":"https://sagainfrastructure.com/privacy-policy/"};</script>
+<script>window.SAGA_DATA={"CERT_LABELS":{"osha10":"OSHA 10","osha30":"OSHA 30","heavyEquip":"Heavy Equipment Operator cert","cdl":"Valid driver's license / CDL","firstaid":"First Aid / CPR","swppp":"SWPPP","pls":"Professional Land Surveyor (PLS)","cst":"Survey Technician (CST)","pmp":"PMP","cpe":"Certified Professional Estimator (CPE)","degreeCM":"Construction Mgmt / Civil Eng degree","cpa":"CPA / CMA","degreeAcct":"Accounting / Finance degree","shrm":"SHRM-CP / PHR","mos":"Microsoft Office Specialist","itcert":"Cloud / Security IT certifications","bi":"BI / Analytics platform skills"},"LEAD_LABELS":["Individual contributor","Informally guides/trains others","Supervises a crew or function","Manages multiple crews / projects / a department","Leads a region or operating company","Executive leadership"],"CERT_COVERS":{"osha30":["osha10"]},"TRACKS":{"field":{"key":"field","name":"Field / Operations","intro":"A clear ladder from entry-level labor all the way to senior field leadership, plus a dedicated survey track.","short":"Field","color":"#FF8234","photo":"foreman.jpg","blurb":"Crews, equipment, survey and field leadership.","ladders":[{"name":"Craft Workforce → Field Leadership","roles":[{"lvl":1,"role":"Unskilled Laborer","sub":"Entry point — no experience required","pay":"$32k – $42k","payEst":true,"does":"General site support: moving materials, site cleanup, assisting crews, and learning basic construction practices safely.","exp":"Entry-level. Little or no prior construction experience required.","certs":["OSHA 10 (recommended)"],"courses":["Construction Safety Orientation","Basic Construction Practices","Workplace Safety"],"advance":"6 months of on-the-job training, willingness to show initiative, ability to work with a trainer, and a clean attendance record.","next":"Skilled Laborer","req":{"years":0,"lead":0,"certs":[],"pref":["osha10"]},"slug":"unskilled-laborer","track":"field","ladderIdx":0,"ladder":"Craft Workforce → Field Leadership","prevSlug":null,"nextSlug":"skilled-laborer"},{"lvl":2,"role":"Skilled Laborer","sub":"Developing a specialized trade skill","pay":"$40k – $52k","payEst":true,"does":"Specialized hands-on work (concrete, carpentry, trench support, tool operation) with growing independence on the crew.","exp":"1–3 years of construction experience developing specialized skills.","certs":["OSHA 10"],"courses":["Basic Carpentry or Concrete Work","Tool & Equipment Training","Construction Safety"],"advance":"Set up & operate laser and transit, follow and relay directions, basic plan/document reading, ~1 year OJT, and reliable transportation.","next":"Pipe Layer","req":{"years":1,"lead":0,"certs":["osha10"],"pref":[]},"slug":"skilled-laborer","track":"field","ladderIdx":0,"ladder":"Craft Workforce → Field Leadership","prevSlug":"unskilled-laborer","nextSlug":"pipe-layer"},{"lvl":3,"role":"Pipe Layer","sub":"Underground utility specialist","pay":"$48k – $62k","payEst":true,"does":"Align and grade pipe using laser/transit, connect RCP & HDPE, install manholes and underground structures.","exp":"1–2+ years in underground utility construction (water, sewer, storm drain).","certs":["OSHA 10","Trench/Excavation Safety (recommended)"],"courses":["Pipe Laying & Grade Control","Laser & Transit Operation","Trench Safety"],"advance":"Clean attendance, read & understand plans, 1–3 years of machine time, safe trench-shoring installation.","next":"Equipment / General Operator","req":{"years":1,"lead":1,"certs":["osha10"],"pref":[]},"slug":"pipe-layer","track":"field","ladderIdx":0,"ladder":"Craft Workforce → Field Leadership","prevSlug":"skilled-laborer","nextSlug":"equipment-general-operator"},{"lvl":4,"role":"Equipment / General Operator","sub":"Runs heavy construction equipment","pay":"$52k – $72k","payEst":true,"does":"Operate excavators, loaders, dozers and motor graders safely and efficiently to support production targets.","exp":"3–5 years of experience operating construction equipment.","certs":["Heavy Equipment Operator certification","OSHA 10"],"courses":["Equipment Operation Training","Basic Equipment Maintenance","Construction Safety"],"advance":"Valid driver's license, 3+ years of utility construction experience, ability to read plans, general equipment knowledge, strong leadership and communication.","next":"Foreman","req":{"years":3,"lead":1,"certs":["heavyEquip","osha10"],"pref":["cdl"]},"slug":"equipment-general-operator","track":"field","ladderIdx":0,"ladder":"Craft Workforce → Field Leadership","prevSlug":"pipe-layer","nextSlug":"foreman"},{"lvl":5,"role":"Foreman","sub":"Frontline crew leader","pay":"$85k – $115k","does":"Lead daily jobsite activities and crew coordination, run safety briefings, assign tasks, read plans and grades, and report daily progress to the Superintendent.","exp":"7+ years in civil/infrastructure construction.","certs":["OSHA 30"],"courses":["Blueprint Reading","Excavation Safety","Construction Quality Control"],"advance":"Lead more complex crews and scopes safely; demonstrate consistent crew performance, minimal rework, and strong communication with supervision.","next":"Superintendent","req":{"years":7,"lead":2,"certs":["osha30"],"pref":["cdl"]},"slug":"foreman","track":"field","ladderIdx":0,"ladder":"Craft Workforce → Field Leadership","payEst":false,"prevSlug":"equipment-general-operator","nextSlug":"superintendent"},{"lvl":6,"role":"Superintendent","sub":"Project-level field control","pay":"$110k – $150k","payEst":true,"does":"Own daily jobsite control — scheduling, sequencing, manpower, safety, and quality from start to closeout.","exp":"8–15 years of field construction experience, including time as a foreman.","certs":["OSHA 30","First Aid / CPR","SWPPP"],"courses":["Construction Supervision","Blueprint Reading","Construction Scheduling & Planning"],"advance":"Level-headed leadership, ability to track installed-material quantities, review drawings & specs, clear understanding of pipe profiles and elevations.","next":"General Superintendent","req":{"years":10,"lead":3,"certs":["osha30","swppp"],"pref":["firstaid"]},"slug":"superintendent","track":"field","ladderIdx":0,"ladder":"Craft Workforce → Field Leadership","prevSlug":"foreman","nextSlug":"general-superintendent"},{"lvl":7,"role":"General Superintendent","sub":"Senior regional field leader","pay":"$160k – $210k","does":"Oversee field execution across multiple active projects in a region — coordinating crews, equipment and Superintendents.","exp":"15+ years in civil/infrastructure field operations, with 7+ years in senior field leadership.","certs":["OSHA 30","SWPPP"],"courses":["Construction Management","Project Scheduling","Advanced Safety Management"],"advance":"Contribute to enterprise-wide operations standards and leadership development.","next":"SVP, Regional Operations","req":{"years":15,"lead":4,"certs":["osha30","swppp"],"pref":["pmp"]},"slug":"general-superintendent","track":"field","ladderIdx":0,"ladder":"Craft Workforce → Field Leadership","payEst":false,"prevSlug":"superintendent","nextSlug":"svp-regional-operations"}]},{"name":"Survey Track","roles":[{"lvl":1,"role":"Assistant Surveyor","sub":"Entry survey technician","pay":"$42k – $58k","payEst":true,"does":"Support survey crews with construction layout, measurement, and field data collection.","exp":"Entry-level; 0–2 years of field experience or technical training.","certs":["Survey Technician (CST) — optional"],"courses":["Basic Surveying","Trigonometry","Construction Layout & Measurement"],"advance":"Build field experience and survey-calculation skill; progress toward supervising survey crews.","next":"Chief Surveyor","req":{"years":0,"lead":0,"certs":[],"pref":["cst"]},"slug":"assistant-surveyor","track":"field","ladderIdx":1,"ladder":"Survey Track","prevSlug":null,"nextSlug":"chief-surveyor"},{"lvl":2,"role":"Chief Surveyor","sub":"Leads the survey function","pay":"$90k – $125k","payEst":true,"does":"Supervise survey crews, manage layout accuracy, and coordinate with field and estimating teams.","exp":"5–10 years as a survey technician / assistant surveyor.","certs":["Professional Land Surveyor (PLS) — often required"],"courses":["Surveying Technology","GIS Mapping","Advanced Survey Calculations"],"advance":"Supports field operations leadership; can branch into project delivery or operations management.","next":"Project / Delivery or Operations leadership","req":{"years":5,"lead":2,"certs":["pls"],"pref":[]},"slug":"chief-surveyor","track":"field","ladderIdx":1,"ladder":"Survey Track","prevSlug":"assistant-surveyor","nextSlug":null}]}]},"project":{"key":"project","name":"Project / Delivery","intro":"From mastering execution, to leading teams, to running an operating company. Includes project management, estimating, and operations support.","short":"Project","color":"#FFB878","photo":"project-manager.jpg","blurb":"Project management and estimating.","ladders":[{"name":"Project Management Ladder","roles":[{"lvl":1,"role":"Project Administrator","sub":"Document & coordination support","pay":"$48k – $65k","payEst":true,"does":"Keep projects organized: file and track construction documents, schedule meetings and testing, and read/communicate plans to the team.","exp":"2–5 years of construction experience.","certs":["Microsoft Office Specialist (helpful)"],"courses":["Construction Document Control","Project Scheduling Basics","Bluebeam"],"advance":"Strong time management, plan-reading, and document control.","next":"Project Engineer / Assistant PM","req":{"years":2,"lead":0,"certs":[],"pref":["mos"]},"slug":"project-administrator","track":"project","ladderIdx":0,"ladder":"Project Management Ladder","prevSlug":null,"nextSlug":"project-engineer-assistant-pm"},{"lvl":2,"role":"Project Engineer / Assistant PM","sub":"Supports the PM on execution","pay":"$60k – $85k","payEst":true,"does":"Assist the Project Manager with submittals, RFIs, quantity tracking, and schedule support.","exp":"3–6 years of construction experience.","certs":["OSHA 30 (helpful)"],"courses":["HCSS HeavyJob","Agtek","Construction Estimating Basics"],"advance":"Allocate time effectively, master project software, and take ownership of project components.","next":"Project Manager","req":{"years":4,"lead":1,"certs":[],"pref":["osha30"]},"slug":"project-engineer-assistant-pm","track":"project","ladderIdx":0,"ladder":"Project Management Ladder","prevSlug":"project-administrator","nextSlug":"project-manager"},{"lvl":3,"role":"Project Manager","sub":"Owns project outcomes","pay":"$95k – $135k","payEst":true,"does":"Manage projects end-to-end — budget, schedule, quality, and client coordination.","exp":"15 yrs construction, 10 yrs utility, 5 yrs in a manager/leadership role.","certs":["PMP (preferred)","OSHA 30"],"courses":["Project Controls","Construction Contracts","Risk Management"],"advance":"Demonstrate consistent project margin and delivery; manage larger or multiple projects.","next":"Senior Project Manager","req":{"years":8,"lead":3,"certs":[],"pref":["pmp"]},"slug":"project-manager","track":"project","ladderIdx":0,"ladder":"Project Management Ladder","prevSlug":"project-engineer-assistant-pm","nextSlug":"senior-project-manager"},{"lvl":4,"role":"Senior Project Manager","sub":"Leads complex / multiple projects","pay":"$120k – $165k","payEst":true,"does":"Run the largest, most complex pursuits and mentor PMs and assistant PMs.","exp":"10+ years in project management with a track record of margin performance.","certs":["PMP"],"courses":["Advanced Project Controls","Earned Value Management","Leadership Development"],"advance":"Own a portfolio of projects and develop PM talent.","next":"General Manager (Bolt-On)","req":{"years":12,"lead":4,"certs":[],"pref":["pmp"]},"slug":"senior-project-manager","track":"project","ladderIdx":0,"ladder":"Project Management Ladder","prevSlug":"project-manager","nextSlug":"general-manager-bolt-on"},{"lvl":5,"role":"General Manager (Bolt-On)","sub":"Runs an operating company","pay":"$160k – $220k","payEst":true,"does":"Lead a Saga operating company: meet inspectors, schedule materials and subs, move crews, and own site prep, plan reading, and P&L.","exp":"20 yrs construction, 15 yrs utility, 10 yrs in a manager/leadership role.","certs":["Contractor's license (state-dependent)"],"courses":["Business & Financial Acumen","Operations Management","Construction Law"],"advance":"Deliver consistent regional results and develop leadership pipelines.","next":"SVP, Regional Operations","req":{"years":15,"lead":4,"certs":[],"pref":["pmp"]},"slug":"general-manager-bolt-on","track":"project","ladderIdx":0,"ladder":"Project Management Ladder","prevSlug":"senior-project-manager","nextSlug":"svp-regional-operations"}]},{"name":"Estimating Track","roles":[{"lvl":1,"role":"Estimator","sub":"Builds competitive bids","pay":"$70k – $95k","payEst":true,"does":"Bid utility construction work: build cost databases, take off quantities, and develop competitive proposals.","exp":"3 years of experience bidding utility construction.","certs":["Certified Professional Estimator (preferred)"],"courses":["HCSS HeavyBid","Agtek","Advanced Excel","Cost Database Development"],"advance":"Build bid accuracy and a strong cost database; grow toward managing the estimating pool.","next":"Senior Estimator","req":{"years":3,"lead":1,"certs":[],"pref":["cpe"]},"slug":"estimator","track":"project","ladderIdx":1,"ladder":"Estimating Track","prevSlug":null,"nextSlug":"senior-estimator"},{"lvl":2,"role":"Senior Estimator","sub":"Leads estimating, manages the pool","pay":"$100k – $140k","payEst":true,"does":"Lead complex bids and manage the estimator pool while improving bid accuracy across the company.","exp":"10 years of experience bidding utility construction.","certs":["CPE"],"courses":["Strategic Estimating","Risk-Based Pricing","Team Leadership"],"advance":"Own enterprise bid strategy and mentor estimators.","next":"Chief Estimator","req":{"years":10,"lead":2,"certs":[],"pref":["cpe","degreeCM"]},"slug":"senior-estimator","track":"project","ladderIdx":1,"ladder":"Estimating Track","prevSlug":"estimator","nextSlug":"chief-estimator"},{"lvl":3,"role":"Chief Estimator","sub":"Owns the bid strategy","pay":"$140k – $185k","payEst":true,"does":"Set estimating standards and pursuit strategy; partner with operations and leadership on go/no-go and margin targets.","exp":"15+ years in estimating with proven leadership of an estimating function.","certs":["CPE"],"courses":["Enterprise Pursuit Strategy","Construction Analytics"],"advance":"Senior preconstruction leadership across the enterprise.","next":"Preconstruction / executive leadership","req":{"years":15,"lead":3,"certs":[],"pref":["cpe","degreeCM"]},"slug":"chief-estimator","track":"project","ladderIdx":1,"ladder":"Estimating Track","prevSlug":"senior-estimator","nextSlug":null}]}]},"corporate":{"key":"corporate","name":"Corporate / Admin","intro":"Finance, HR, administration, IT and data — every back-office function has a path forward at Saga.","short":"Corporate","color":"#A9BCC6","photo":"plans.jpg","blurb":"Finance, HR, IT and data.","ladders":[{"name":"Finance & Accounting Ladder","roles":[{"lvl":1,"role":"AP / AR Specialist","sub":"Pays vendors, bills clients","pay":"$45k – $58k","payEst":true,"does":"Process invoices, manage payment approvals, track vendor documentation, prepare and send client invoices, and manage retainage.","exp":"2–3 years in a similar role.","certs":["Excel proficiency"],"courses":["Construction AP/AR","Lien Waiver & Compliance","Job Cost Coding"],"advance":"2–3 years in role; build both AP and AR exposure.","next":"Project Accountant","req":{"years":2,"lead":0,"certs":[],"pref":[]},"slug":"ap-ar-specialist","track":"corporate","ladderIdx":0,"ladder":"Finance & Accounting Ladder","prevSlug":null,"nextSlug":"project-accountant"},{"lvl":2,"role":"Project Accountant","sub":"Owns the numbers on projects","pay":"$65k – $90k","payEst":true,"does":"Track job costs, monitor project budgets, manage progress billing, handle lien compliance, and assist with month-end/year-end close.","exp":"Bachelor's in accounting/finance or 5–10 years in a similar role.","certs":["CPA / CMA (helpful)"],"courses":["Construction Job Costing","WIP Reporting","Project Finance"],"advance":"5–10 years experience (or 3–5 years at Saga) to step into Controller.","next":"Controller","req":{"years":5,"lead":1,"certs":[],"pref":["cpa","degreeAcct"]},"slug":"project-accountant","track":"corporate","ladderIdx":0,"ladder":"Finance & Accounting Ladder","prevSlug":"ap-ar-specialist","nextSlug":"controller"},{"lvl":3,"role":"Controller","sub":"Runs accounting operations","pay":"$110k – $150k","payEst":true,"does":"Oversee AR/AP and job cost, review progress billings, produce financial statements, manage internal controls, and prepare for external audits.","exp":"Bachelor's in accounting/finance or 5–10 years in a similar construction role.","certs":["CPA / CMA (helpful)"],"courses":["Advanced Construction Accounting","Internal Controls","Audit Preparation"],"advance":"A direct stepping stone to CFO — typically 3–5 years as Controller.","next":"Chief Financial Officer","req":{"years":8,"lead":3,"certs":[],"pref":["cpa","degreeAcct"]},"slug":"controller","track":"corporate","ladderIdx":0,"ladder":"Finance & Accounting Ladder","prevSlug":"project-accountant","nextSlug":"chief-financial-officer-cfo"},{"lvl":4,"role":"Chief Financial Officer (CFO)","sub":"Owns enterprise finance","pay":"$200k – $300k","payEst":true,"does":"Lead contract management & billing, project finance, regulatory compliance, tax filing, audits, and banking relationships.","exp":"Bachelor's in accounting/finance — or 5–10 years in a similar role at a civil construction company.","certs":["CPA or CMA (helpful)"],"courses":["Corporate Finance Strategy","M&A / Integration Finance","Treasury Management"],"advance":"Executive leadership team; partners with CEO/COO on enterprise strategy.","next":"Executive leadership","req":{"years":12,"lead":5,"certs":[],"pref":["cpa","degreeAcct"]},"slug":"chief-financial-officer-cfo","track":"corporate","ladderIdx":0,"ladder":"Finance & Accounting Ladder","prevSlug":"controller","nextSlug":null}]},{"name":"Human Resources Ladder","roles":[{"lvl":1,"role":"HR & Office Admin","sub":"Entry HR support","pay":"$42k – $55k","payEst":true,"does":"Administrative and HR support — records, scheduling, onboarding paperwork, and HRIS data entry.","exp":"Entry-level; 0–2 years of administrative or HR support experience.","certs":["SHRM-CP prep (recommended)"],"courses":["HR Fundamentals","Business Communication","HRIS Systems Training"],"advance":"Build HR foundation and move into a specialized HR function.","next":"Hiring / Recruiting","req":{"years":0,"lead":0,"certs":[],"pref":["mos"]},"slug":"hr-and-office-admin","track":"corporate","ladderIdx":1,"ladder":"Human Resources Ladder","prevSlug":null,"nextSlug":"hiring-recruiting"},{"lvl":2,"role":"Hiring / Recruiting","sub":"Talent acquisition","pay":"$55k – $75k","payEst":true,"does":"Own recruiting and hiring: sourcing, behavioral interviewing, and managing the candidate pipeline.","exp":"2–5 years of HR, recruiting, or administrative experience.","certs":["SHRM-CP or PHR (preferred)"],"courses":["Talent Acquisition","Behavioral Interviewing","Employment Law Basics"],"advance":"Specialize further into training/development or compliance.","next":"Training or Compliance","req":{"years":2,"lead":1,"certs":[],"pref":["shrm"]},"slug":"hiring-recruiting","track":"corporate","ladderIdx":1,"ladder":"Human Resources Ladder","prevSlug":"hr-and-office-admin","nextSlug":"compliance"},{"lvl":3,"role":"Compliance","sub":"Regulatory & risk","pay":"$80k – $110k","payEst":true,"does":"Manage HR and regulatory compliance, workplace investigations, and risk management.","exp":"4–7 years of HR, compliance, or regulatory experience.","certs":["SHRM-CP / PHR"],"courses":["Employment Law","Regulatory Compliance","Workplace Investigations"],"advance":"Advance toward Chief People Officer and enterprise people strategy.","next":"Chief People Officer","req":{"years":4,"lead":2,"certs":[],"pref":["shrm"]},"slug":"compliance","track":"corporate","ladderIdx":1,"ladder":"Human Resources Ladder","prevSlug":"hiring-recruiting","nextSlug":null}]},{"name":"IT & Data Ladder","roles":[{"lvl":1,"role":"Director of Information Technology","sub":"Runs systems & cybersecurity","pay":"$110k – $150k","does":"Ensure uptime and security of networks, servers and cloud systems; manage user access, ERP/project systems, and cybersecurity.","exp":"7+ years in IT systems administration or IT leadership.","certs":["Cloud / security certifications (helpful)"],"courses":["Cybersecurity Operations","Construction ERP Administration","IT Project Management"],"advance":"Stabilize → secure → enable analytics & digital transformation.","next":"Chief Data Officer","req":{"years":7,"lead":3,"certs":[],"pref":["itcert"]},"slug":"director-of-information-technology","track":"corporate","ladderIdx":2,"ladder":"IT & Data Ladder","payEst":false,"prevSlug":null,"nextSlug":"chief-data-officer-cdo"},{"lvl":2,"role":"Chief Data Officer (CDO)","sub":"Turns data into decisions","pay":"$150k – $200k","does":"Transform operational, financial and field data into actionable intelligence — dashboards, KPIs, forecasting and margin analysis.","exp":"8+ years in data analytics, business intelligence, or data leadership.","certs":["BI / analytics platforms"],"courses":["Data Strategy & Governance","Predictive Analytics","Construction Project Controls"],"advance":"Executive leadership team; expands into digital transformation.","next":"Executive leadership","req":{"years":8,"lead":5,"certs":[],"pref":["bi"]},"slug":"chief-data-officer-cdo","track":"corporate","ladderIdx":2,"ladder":"IT & Data Ladder","payEst":false,"prevSlug":"director-of-information-technology","nextSlug":null}]}]},"sales":{"key":"sales","name":"Sales / Marketing","intro":"Master the fundamentals, build strategy and influence, and grow into roles that drive growth across brand, events, and business development.","short":"Sales","color":"#E8613A","photo":"civil-engineer.jpg","blurb":"Brand, events and business development.","ladders":[{"name":"Brand & Events Ladder","roles":[{"lvl":1,"role":"Event Manager","sub":"Executes events & sponsorships","pay":"$75k – $100k","does":"Plan and execute trade shows, client events and sponsorships — logistics, timelines, vendor coordination, and post-event reporting.","exp":"4+ years in event coordination or event management.","certs":["Event management coursework (helpful)"],"courses":["Event Planning & Logistics","Experiential Marketing","Budget Management"],"advance":"Improve event impact and engagement, then lead larger multi-market or flagship events.","next":"Brand Manager","req":{"years":4,"lead":2,"certs":[],"pref":[]},"slug":"event-manager","track":"sales","ladderIdx":0,"ladder":"Brand & Events Ladder","payEst":false,"prevSlug":null,"nextSlug":"brand-manager"},{"lvl":2,"role":"Brand Manager","sub":"Owns brand & market presence","pay":"$100k – $140k","does":"Define and enforce Saga's brand standards, support sales and bid teams with branded materials, and oversee the Event Management function.","exp":"7+ years in brand management, marketing or communications.","certs":["Marketing / Communications degree (preferred)"],"courses":["Brand Strategy","Pursuit / Proposal Marketing","Market Positioning"],"advance":"Strengthen brand recognition and lead enterprise brand strategy.","next":"Director of Brand & Marketing","req":{"years":7,"lead":3,"certs":[],"pref":[]},"slug":"brand-manager","track":"sales","ladderIdx":0,"ladder":"Brand & Events Ladder","payEst":false,"prevSlug":"event-manager","nextSlug":null}]},{"name":"Business Development Ladder","roles":[{"lvl":1,"role":"Inside Sales / Filler","sub":"Builds the pipeline","pay":"$55k – $80k","payEst":true,"does":"Support regional pipeline — qualifying opportunities, supporting bids, and maintaining client relationships.","exp":"2–4 years in sales or business development.","certs":["CRM proficiency"],"courses":["B2B Sales Fundamentals","Construction Market Basics","CRM Management"],"advance":"Build consistent pipeline and relationship results; grow into sales management.","next":"Sales Management","req":{"years":2,"lead":1,"certs":[],"pref":[]},"slug":"inside-sales-filler","track":"sales","ladderIdx":1,"ladder":"Business Development Ladder","prevSlug":null,"nextSlug":"sales-management"},{"lvl":2,"role":"Sales Management","sub":"Leads the sales team","pay":"$110k – $150k","payEst":true,"does":"Manage the sales/business-development team, set targets, support bid pursuits, and coordinate with Brand and Estimating.","exp":"7+ years in sales with team-leadership experience.","certs":["Sales leadership credentials (helpful)"],"courses":["Sales Leadership","Pipeline & Forecasting","Negotiation"],"advance":"Own regional growth and develop sellers; advance to Director of Sales & BD.","next":"Director of Sales & Business Development","req":{"years":7,"lead":3,"certs":[],"pref":[]},"slug":"sales-management","track":"sales","ladderIdx":1,"ladder":"Business Development Ladder","prevSlug":"inside-sales-filler","nextSlug":"director-of-sales-and-business-development"},{"lvl":3,"role":"Director of Sales & Business Development","sub":"Owns growth strategy","pay":"$150k – $210k","payEst":true,"does":"Lead enterprise sales and business development and drive market expansion across operating companies.","exp":"12+ years in sales/BD leadership in construction or infrastructure.","certs":["Executive sales leadership (helpful)"],"courses":["Enterprise Growth Strategy","Strategic Partnerships","Executive Leadership"],"advance":"Sales & growth leadership team; partner with executives on enterprise strategy.","next":"Executive leadership","req":{"years":12,"lead":4,"certs":[],"pref":[]},"slug":"director-of-sales-and-business-development","track":"sales","ladderIdx":1,"ladder":"Business Development Ladder","prevSlug":"sales-management","nextSlug":null}]}]},"executive":{"key":"executive","name":"Executive / Enterprise","intro":"All of Saga's tracks lead here. Executive leadership carries full accountability for safety, performance, people, finance and strategy.","short":"Executive","color":"#F4EFE6","photo":"site-aerial-3.jpg","blurb":"Regional and enterprise leadership.","ladders":[{"name":"Operations Executive Ladder","roles":[{"lvl":1,"role":"SVP, Regional Operations","sub":"Owns a region's P&L","pay":"$200k – $275k","does":"Lead all construction operations in an assigned region — full accountability for safety, quality, financial performance, client relationships and execution.","exp":"15+ years in civil/infrastructure construction leadership with proven multi-project, multi-market P&L responsibility.","certs":["Engineering / Construction Management degree (preferred)"],"courses":["Executive Operations Leadership","P&L Management","M&A Integration"],"advance":"Top performers progress into COO, President, or enterprise executive leadership.","next":"Chief Operating Officer / President","req":{"years":15,"lead":5,"certs":[],"pref":["degreeCM"]},"slug":"svp-regional-operations","track":"executive","ladderIdx":0,"ladder":"Operations Executive Ladder","payEst":false,"prevSlug":null,"nextSlug":"chief-operating-officer-coo"},{"lvl":2,"role":"Chief Operating Officer (COO)","sub":"Runs enterprise operations","pay":"$275k – $375k","payEst":true,"does":"Lead enterprise-wide operations across all regions and operating companies; direct SVPs and centralized functions.","exp":"20+ years of construction operations leadership, including multi-region executive responsibility.","certs":["Engineering / CM degree (preferred)"],"courses":["Enterprise Operations Strategy","Organizational Leadership"],"advance":"Drive company-wide execution and scalability; line of sight to President.","next":"President","req":{"years":20,"lead":5,"certs":[],"pref":["degreeCM"]},"slug":"chief-operating-officer-coo","track":"executive","ladderIdx":0,"ladder":"Operations Executive Ladder","prevSlug":"svp-regional-operations","nextSlug":"president"},{"lvl":3,"role":"President","sub":"Leads the company day-to-day","pay":"$350k – $500k+","payEst":true,"does":"Translate the CEO's vision into enterprise execution; oversee operations, corporate functions, and operating-company performance.","exp":"Senior executive with a proven record scaling multi-entity construction organizations.","certs":["MBA / executive credentials (typical)"],"courses":["Executive Strategy","Capital Allocation","M&A"],"advance":"Partner with the CEO and Board on enterprise growth and acquisitions.","next":"Chief Executive Officer","req":{"years":22,"lead":5,"certs":[],"pref":[]},"slug":"president","track":"executive","ladderIdx":0,"ladder":"Operations Executive Ladder","prevSlug":"chief-operating-officer-coo","nextSlug":"chief-executive-officer-ceo"},{"lvl":4,"role":"Chief Executive Officer (CEO)","sub":"Sets the vision","pay":"Executive / equity","payEst":false,"does":"Set company vision and strategy, lead acquisitions and integration, and represent Saga to the Board, investors and the market.","exp":"Top-of-house executive leadership across construction holding-company operations.","certs":[],"courses":[],"advance":"Accountable to the Board of Directors.","next":"Board of Directors","req":{"years":25,"lead":5,"certs":[],"pref":[]},"slug":"chief-executive-officer-ceo","track":"executive","ladderIdx":0,"ladder":"Operations Executive Ladder","prevSlug":"president","nextSlug":null}]}]}}};SAGA_DATA.ROLES=Object.values(SAGA_DATA.TRACKS).flatMap(t=>t.ladders.flatMap(l=>l.roles));</script>
+<script>/* ===== Saga Career Pathway: shared runtime ===== */
+(function(){
+  const S = window.SAGA; // {routes, assets, base, webhookUrl, ...} injected by build
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  S.reduce = reduce;
+
+  /* ---------- routes ---------- */
+  const abs = u => /^https?:\/\//.test(u);
+  S.url = (name, slug) => {
+    let u = S.routes[name] || name;
+    if (slug) u = u.replace('{slug}', slug);
+    return abs(u) ? u : S.base + u;
+  };
+  S.roleUrl = slug => S.url('role', slug);
+  S.asset = f => abs(S.assets) ? S.assets + f : S.base + S.assets + f;
+
+  /* ---------- storage ---------- */
+  const KEY = 'sagaPathway';
+  S.load = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch(e){ return {}; } };
+  S.save = patch => { const d = Object.assign(S.load(), patch); try { localStorage.setItem(KEY, JSON.stringify(d)); } catch(e){} return d; };
+  S.clear = () => { try { localStorage.removeItem(KEY); } catch(e){} };
+  S.firstName = () => ((S.load().name || '').trim().split(/\s+/)[0] || '');
+
+  /* ---------- webhook (GHL inbound) ---------- */
+  S.send = async payload => {
+    if (!S.webhookUrl) { console.info('[Saga Pathway] demo mode, nothing sent:', payload); return { demo: true }; }
+    try {
+      const r = await fetch(S.webhookUrl, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+      return { ok: r.ok };
+    } catch (e) { return { ok: false, error: String(e) }; }
+  };
+
+  S.esc = s => (s == null ? '' : String(s)).replace(/[&<>"]/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]));
+
+  /* ---------- contour background ---------- */
+  function topo(){
+    const cv = document.getElementById('topo'); if (!cv) return;
+    const ctx = cv.getContext('2d');
+    const soft = document.body.dataset.topo === 'soft';
+    let W, H, dpr, cols, rows, path = null, t = Math.random() * 100;
+    const cs = 18, mouse = { x: -999, y: -999, tx: -999, ty: -999 };
+    // value noise
+    const P = new Uint8Array(512); { const p = [...Array(256).keys()].sort(() => Math.random() - .5); for (let i = 0; i < 512; i++) P[i] = p[i & 255]; }
+    const fade = x => x * x * (3 - 2 * x);
+    const h = (x, y) => P[(P[x & 255] + y) & 511] / 255;
+    function vn(x, y){ const xi = Math.floor(x), yi = Math.floor(y), xf = fade(x - xi), yf = fade(y - yi);
+      const a = h(xi, yi), b = h(xi + 1, yi), c = h(xi, yi + 1), d = h(xi + 1, yi + 1);
+      return a + (b - a) * xf + (c - a) * yf + (a - b - c + d) * xf * yf; }
+    const field = (x, y) => vn(x, y) * .6 + vn(x * 2.1 + 7, y * 2.1 + 3) * .28 + vn(x * 4.3 + 1, y * 4.3 + 9) * .12;
+    function size(){ dpr = Math.min(devicePixelRatio || 1, 1.5); W = innerWidth; H = innerHeight;
+      cv.width = W * dpr; cv.height = H * dpr; cols = Math.ceil(W / cs) + 2; rows = Math.ceil(H / cs) + 2; build(); first = true; }
+    function build(){
+      const f = new Float32Array(cols * rows), sc = .0042 * cs;
+      for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++)
+        f[j * cols + i] = field(i * sc + t * .05, j * sc - t * .03);
+      const p = new Path2D(), L = 16;
+      for (let l = 1; l < L; l++){
+        const th = .18 + l * (.64 / L);
+        for (let j = 0; j < rows - 1; j++) for (let i = 0; i < cols - 1; i++){
+          const a = f[j*cols+i], b = f[j*cols+i+1], c = f[(j+1)*cols+i+1], d = f[(j+1)*cols+i];
+          const k = (a > th) | ((b > th) << 1) | ((c > th) << 2) | ((d > th) << 3);
+          if (k === 0 || k === 15) continue;
+          const x = i * cs, y = j * cs, lerp = (u, v) => (th - u) / (v - u);
+          const T = [x + cs * lerp(a, b), y], R = [x + cs, y + cs * lerp(b, c)], B = [x + cs * lerp(d, c), y + cs], Lf = [x, y + cs * lerp(a, d)];
+          const seg = (p1, p2) => { p.moveTo(p1[0], p1[1]); p.lineTo(p2[0], p2[1]); };
+          switch (k) { case 1: case 14: seg(Lf, T); break; case 2: case 13: seg(T, R); break; case 3: case 12: seg(Lf, R); break;
+            case 4: case 11: seg(R, B); break; case 6: case 9: seg(T, B); break; case 7: case 8: seg(Lf, B); break;
+            case 5: seg(Lf, T); seg(R, B); break; case 10: seg(T, R); seg(Lf, B); break; }
+        }
+      }
+      path = p;
+    }
+    function draw(){
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
+      ctx.lineWidth = 1; ctx.strokeStyle = soft ? 'rgba(237,234,228,.045)' : 'rgba(237,234,228,.07)'; ctx.stroke(path);
+      if (mouse.x > -500){
+        const g = ctx.createRadialGradient(mouse.x, mouse.y, 0, mouse.x, mouse.y, 260);
+        g.addColorStop(0, 'rgba(255,130,52,.75)'); g.addColorStop(.55, 'rgba(255,130,52,.18)'); g.addColorStop(1, 'rgba(255,130,52,0)');
+        ctx.strokeStyle = g; ctx.lineWidth = 1.2; ctx.stroke(path);
+      }
+    }
+    let last = 0, first = true;
+    function loop(now){
+      const dx = mouse.tx - mouse.x, dy = mouse.ty - mouse.y; let dirty = Math.abs(dx) + Math.abs(dy) > .3;
+      mouse.x += dx * .12; mouse.y += dy * .12;
+      if (!reduce && now - last > 110){ t += .05; build(); last = now; dirty = true; }
+      if (dirty || first){ draw(); first = false; } if (!document.hidden) requestAnimationFrame(loop); else document.addEventListener('visibilitychange', () => requestAnimationFrame(loop), { once: true });
+    }
+    addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') return; if (mouse.x < -500){ mouse.x = e.clientX; mouse.y = e.clientY; } mouse.tx = e.clientX; mouse.ty = e.clientY; });
+    document.addEventListener('pointerleave', () => { mouse.tx = mouse.ty = mouse.x = mouse.y = -999; });
+    addEventListener('resize', () => { clearTimeout(size.t); size.t = setTimeout(size, 150); });
+    size(); requestAnimationFrame(loop);
+  }
+
+  /* ---------- reveal, split, draw, counters ---------- */
+  function splitText(el){
+    if (el.dataset.done) return; el.dataset.done = 1;
+    let i = 0;
+    const walk = node => { [...node.childNodes].forEach(n => {
+      if (n.nodeType === 3){ const frag = document.createDocumentFragment();
+        n.textContent.split(/(\s+)/).forEach(part => { if (!part) return;
+          if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(' ')); return; }
+          const w = document.createElement('span'); w.className = 'w'; const s = document.createElement('span'); s.textContent = part; s.style.setProperty('--i', i++); w.appendChild(s); frag.appendChild(w); });
+        n.replaceWith(frag);
+      } else if (n.nodeType === 1 && n.tagName !== 'BR') walk(n);
+    }); };
+    walk(el); el.classList.add('split');
+  }
+  S.splitText = splitText;
+  S.observe = root => {
+    (root || document).querySelectorAll('[data-split]').forEach(splitText);
+    (root || document).querySelectorAll('.draw path').forEach(p => p.style.setProperty('--len', Math.ceil(p.getTotalLength ? p.getTotalLength() : 2000)));
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);
+      if (e.target.dataset.count != null) count(e.target); } }), { rootMargin: '0px 0px -8% 0px', threshold: .12 });
+    (root || document).querySelectorAll('[data-reveal],[data-split],.draw,[data-count]').forEach(el => io.observe(el));
+  };
+  function count(el){ const to = +el.dataset.count, dur = reduce ? 0 : 1400, t0 = performance.now();
+    const tick = now => { const p = Math.min(1, (now - t0) / (dur || 1)); el.textContent = Math.round(to * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(tick); };
+    requestAnimationFrame(tick); }
+
+  /* scroll progress of an element through the viewport, 0..1 */
+  S.progress = (el, start = .85, end = .25) => { const r = el.getBoundingClientRect(), vh = innerHeight;
+    return Math.max(0, Math.min(1, (vh * start - r.top) / (r.height + vh * (start - end)))); };
+
+  /* ---------- page transitions ---------- */
+  function wipe(){
+    const w = document.querySelector('.wipe'); if (!w) return;
+    const reveal = () => { w.classList.remove('go', 'pre'); w.classList.add('out'); };
+    (document.fonts && document.fonts.ready ? Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 700))]) : Promise.resolve()).then(() => setTimeout(reveal, reduce ? 0 : 120));
+    addEventListener('pageshow', e => { if (e.persisted) reveal(); });
+    S.go = href => { if (reduce){ location.href = href; return; }
+      w.classList.remove('out'); w.classList.add('pre'); void w.offsetWidth; w.classList.remove('pre'); w.classList.add('go');
+      setTimeout(() => { location.href = href; }, 620); };
+    document.addEventListener('click', e => {
+      const a = e.target.closest('a[href]'); if (!a || e.defaultPrevented) return;
+      if (a.target === '_blank' || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || a.hasAttribute('download')) return;
+      const u = new URL(a.href, location.href);
+      if (u.origin !== location.origin || (u.pathname === location.pathname && u.hash)) return;
+      e.preventDefault(); S.go(u.href);
+    });
+  }
+
+  /* ---------- header ---------- */
+  function header(){
+    const top = document.querySelector('.top'); if (!top) return; let y0 = scrollY;
+    addEventListener('scroll', () => { const y = scrollY; top.classList.toggle('hide', y > 160 && y > y0 + 4); if (y < y0 - 4 || y < 160) top.classList.remove('hide'); y0 = y; }, { passive: true });
+    const who = top.querySelector('.who'); const n = S.firstName(); if (who && n) who.textContent = 'Hi, ' + n;
+  }
+
+  /* ---------- magnetic buttons ---------- */
+  function magnetic(){
+    if (reduce || !matchMedia('(pointer:fine)').matches) return;
+    document.querySelectorAll('[data-magnetic]').forEach(el => {
+      el.addEventListener('pointermove', e => { const r = el.getBoundingClientRect();
+        el.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * .22}px,${(e.clientY - r.top - r.height / 2) * .3}px)`; });
+      el.addEventListener('pointerleave', () => { el.style.transform = ''; });
+    });
+  }
+
+  S.ready = fn => document.readyState !== 'loading' ? fn() : document.addEventListener('DOMContentLoaded', fn);
+  S.ready(() => { topo(); wipe(); header(); magnetic(); S.observe(); });
+})();
+</script>
+<script>/* ===== Saga Career Pathway: matching logic (needs window.SAGA_DATA) ===== */
+(function(){
+  const D = window.SAGA_DATA, S = window.SAGA;
+  const holds = (held, k) => held.includes(k) || Object.entries(D.CERT_COVERS).some(([h, cov]) => held.includes(h) && cov.includes(k));
+  S.holds = holds;
+  S.ladderOf = st => D.TRACKS[st.track] && D.TRACKS[st.track].ladders[st.ladderIdx || 0];
+  S.roleBySlug = slug => D.ROLES.find(r => r.slug === slug);
+
+  /* Which certs to ask about for a track (required + preferred across its ladders). */
+  S.trackCerts = track => { const ks = new Set();
+    D.TRACKS[track].ladders.forEach(l => l.roles.forEach(r => [...r.req.certs, ...r.req.pref].forEach(k => ks.add(k))));
+    return [...ks]; };
+
+  S.meets = (r, st) => st.years >= r.req.years && st.lead >= r.req.lead && r.req.certs.every(k => holds(st.certs || [], k));
+
+  /* Readiness for a role, 0..1. Experience 40%, leadership 30%, required certs 30%. */
+  S.readiness = (r, st) => {
+    const exp = r.req.years ? Math.min(1, st.years / r.req.years) : 1;
+    const lead = Math.min(1, (st.lead + 1) / (r.req.lead + 1));
+    const rc = r.req.certs.length ? r.req.certs.filter(k => holds(st.certs || [], k)).length / r.req.certs.length : 1;
+    return exp * .4 + lead * .3 + rc * .3;
+  };
+
+  /* Full evaluation used by the survey's live panel and the results page. */
+  S.evaluate = st => {
+    const ladder = S.ladderOf(st); if (!ladder) return null;
+    const roles = ladder.roles;
+    let fit = -1; roles.forEach((r, i) => { if (S.meets(r, st)) fit = i; });
+    // someone who already holds a role on this ladder fits at least there
+    const held0 = st.currentRole ? roles.findIndex(r => r.slug === st.currentRole) : -1; if (held0 > fit) fit = held0;
+    const starting = fit < 0; if (starting) fit = 0;
+    const cur = roles[fit];
+    const next = roles[fit + 1] || (cur.nextSlug ? S.roleBySlug(cur.nextSlug) : null);
+    let gaps = null;
+    if (next){
+      const held = st.certs || [];
+      gaps = {
+        yearsShort: Math.max(0, next.req.years - st.years),
+        leadGap: Math.max(0, next.req.lead - st.lead),
+        missReq: next.req.certs.filter(k => !holds(held, k)),
+        missPref: next.req.pref.filter(k => !holds(held, k)),
+        readiness: S.readiness(next, st),
+      };
+      // experience and leadership are there; only a required certification stands in the way
+      gaps.certOnly = !gaps.yearsShort && !gaps.leadGap && gaps.missReq.length > 0;
+    }
+    return { ladder, roles, fit, cur, next, gaps, starting };
+  };
+
+  /* Segment for follow-up (matches the proposal: apply-now / short-term readiness / long-term nurture). */
+  S.segment = (ev, st) => {
+    const r = ev.gaps ? ev.gaps.readiness : 1;
+    if (st.timeline === 'now' && (!ev.next || r >= .85 || !st.employee)) return 'apply-now';
+    if (st.timeline === 'now' || st.timeline === '6mo') return 'short-term';
+    return 'long-term';
+  };
+
+  /* "$85k – $115k" -> [85, 115]; non-numeric -> null */
+  S.parsePay = p => { const m = String(p).match(/\$(\d+)k\s*[–-]\s*\$(\d+)k/); return m ? [+m[1], +m[2]] : null; };
+
+  S.TIMELINES = [
+    { v: 'now', l: 'Now', d: "I'm ready to move or apply" },
+    { v: '6mo', l: 'In the next 6 months', d: 'Getting ready' },
+    { v: '12mo', l: 'Within a year', d: 'Building toward it' },
+    { v: 'exploring', l: 'Just exploring', d: 'Seeing what is out there' },
+  ];
+})();
+</script>
+<script>(function(){const S=window.SAGA,D=window.SAGA_DATA;
+
+S.ready(() => {
+  const slug = 'event-manager', role = S.roleBySlug(slug), s = S.load();
+  /* video, if one is configured */
+  const v = (S.roleVideos || {})[slug];
+  if (v){ const m = document.getElementById('media'), img = m.querySelector('img');
+    if (/\.(mp4|webm)(\?|$)/i.test(v)){ const el = document.createElement('video'); el.src = v; el.controls = true; el.playsInline = true; el.preload = 'metadata'; el.poster = img.src; img.replaceWith(el); }
+    else { const el = document.createElement('iframe'); el.src = v; el.allow = 'autoplay; fullscreen; picture-in-picture'; el.title = role.role + ' overview'; img.replaceWith(el); } }
+  /* personal note from their path */
+  if (s.result && S.roleBySlug(s.result.fitSlug)){ const fit = S.roleBySlug(s.result.fitSlug), mine = document.getElementById('mine'), pb = document.getElementById('pathBtn');
+    pb.textContent = 'See my path'; pb.href = S.url('result');
+    let msg = '';
+    if (fit.slug === slug) msg = 'This is your <b>best fit today</b> based on your answers.';
+    else if (s.result.nextSlug === slug) msg = 'This is <b>your next step</b>. You are ' + s.result.readiness + '% ready.';
+    else if (fit.track === role.track && fit.ladderIdx === role.ladderIdx){ const d = role.lvl - fit.lvl; msg = d > 0 ? 'This is <b>' + d + ' levels above</b> your best fit (' + S.esc(fit.role) + ').' : 'You are already past this level. Your best fit is <b>' + S.esc(fit.role) + '</b>.'; }
+    if (msg){ mine.innerHTML = msg; mine.hidden = false; } }
+  /* checklists, remembered per role */
+  const key = 'sagaTicks:' + slug; let ticks = {}; try { ticks = JSON.parse(localStorage.getItem(key)) || {}; } catch(e){}
+  /* pre-tick certifications the person said they hold in the survey */
+  const held = ((S.load().answers || {}).certs || []).slice(); if (held.includes('osha30')) held.push('osha10');
+  const CERT_RX = { osha10: /osha\s*10\b/i, osha30: /osha\s*30/i, heavyEquip: /heavy equipment/i, cdl: /driver|\bcdl\b/i, firstaid: /first aid|\bcpr\b/i, swppp: /swppp/i,
+    pls: /\bpls\b|professional land/i, cst: /\bcst\b|survey technician/i, pmp: /\bpmp\b/i, cpe: /\bcpe\b|professional estimator/i, cpa: /\bcpa\b|\bcma\b/i,
+    shrm: /shrm|\bphr\b/i, mos: /office specialist/i, itcert: /cloud|security cert/i, bi: /\bbi\b|analytics platform/i };
+  document.querySelectorAll('.checklist[data-kind="certs"] .ck').forEach(b => { if (ticks[b.dataset.k] === undefined && held.some(k => CERT_RX[k] && CERT_RX[k].test(b.textContent))) ticks[b.dataset.k] = true; });
+  document.querySelectorAll('.checklist').forEach(cl => {
+    const bs = [...cl.querySelectorAll('.ck')], f = cl.querySelector('.meter-f'), tx = cl.querySelector('.meter-t'), kind = cl.dataset.kind;
+    const upd = () => { const n = bs.filter(b => b.getAttribute('aria-pressed') === 'true').length; f.style.width = (n / bs.length * 100) + '%';
+      tx.textContent = n === bs.length ? (kind === 'certs' ? 'All in hand' : 'All done') : n ? n + ' of ' + bs.length + (kind === 'certs' ? ' in hand' : ' completed') : (kind === 'certs' ? 'Tick what you already have' : 'Tick what you have completed'); };
+    bs.forEach(b => { if (ticks[b.dataset.k]) b.setAttribute('aria-pressed', 'true');
+      b.onclick = () => { const on = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', on); ticks[b.dataset.k] = on; try { localStorage.setItem(key, JSON.stringify(ticks)); } catch(e){} upd(); }; });
+    upd();
+  });
+  /* apply */
+  const url = (S.applyUrls || {})[slug], form = document.getElementById('apForm');
+  if (url){ document.getElementById('apExternal').hidden = false; form.hidden = true; document.getElementById('apLink').href = url; document.getElementById('applyTop').href = url; document.getElementById('applyTop').target = '_blank'; }
+  if (s.employee){ document.getElementById('apH').textContent = 'Interested in this role?'; document.getElementById('apP').textContent = 'Let the hiring team know. They will follow up with you and your leader about next steps.'; }
+  form.elements.fullName.value = s.name || ''; form.elements.email.value = s.email || ''; form.elements.employee.value = s.employee ? 'yes' : 'no';
+  form.addEventListener('submit', async e => {
+    e.preventDefault(); let ok = true;
+    const chk = (el, test, m) => { const f = el.closest('.field'); f.classList.toggle('err', !test); f.querySelector('.msg').textContent = test ? '' : m; if (!test) ok = false; };
+    chk(form.elements.fullName, form.elements.fullName.value.trim().length > 1, 'Please add your name.');
+    chk(form.elements.email, /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(form.elements.email.value.trim()), 'That email does not look right.');
+    chk(form.elements.phone, form.elements.phone.value.replace(/\D/g, '').length >= 10, 'Please add a phone number with area code.');
+    if (!ok){ form.querySelector('.err .input').focus(); return; }
+    const btn = form.querySelector('button[type=submit]'); btn.disabled = true; btn.firstChild.textContent = 'Sending… ';
+    const res = await S.send({ source: 'saga-career-pathway', type: 'application', role: role.role, roleSlug: slug, track: D.TRACKS[role.track].name, ladder: role.ladder,
+      name: form.elements.fullName.value.trim(), email: form.elements.email.value.trim(), phone: form.elements.phone.value.trim(), employee: form.elements.employee.value === 'yes',
+      message: form.elements.message.value.trim(), pathway: s.result || null, tags: ['application', 'applied-' + slug], submittedAt: new Date().toISOString(), page: location.href });
+    if (res.demo){ document.getElementById('apNote').textContent = 'Demo mode: this form is not connected yet, so nothing was sent.'; btn.disabled = false; btn.firstChild.textContent = 'Submit your interest '; return; }
+    if (!res.ok){ document.getElementById('apNote').textContent = 'Something went wrong sending that. Please try again in a moment.'; btn.disabled = false; btn.firstChild.textContent = 'Submit your interest '; return; }
+    form.hidden = true; document.getElementById('apDone').hidden = false;
+  });
+});
+
+})();</script>
+</body>
+</html>
